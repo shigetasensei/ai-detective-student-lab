@@ -192,12 +192,15 @@
   <button id="resetStars" style="margin-top:8px;font-size:.9rem;padding:4px 12px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;">↺ Reset stars</button>
 </header>
 <div id="toast"></div>
-<div class="a11y" role="toolbar" aria-label="Accessibility">
-  <button id="aDark" aria-pressed="false">🌙 Dark mode</button>
-  <button id="aBig" aria-pressed="false">🔠 Bigger text</button>
-  <button id="aEasy" aria-pressed="false">🧸 Easy English</button>
-  <button id="aJp" aria-pressed="false">🇯🇵 日本語ヒント</button>
-  <button id="aPres" aria-pressed="false">🎬 Presentation</button>
+<div class="a11y" role="toolbar" aria-label="Display">
+  <button id="displayBtn" aria-expanded="false" aria-controls="displayMenu">🖥️ Display</button>
+  <div id="displayMenu" style="display:none;width:100%;flex-wrap:wrap;gap:8px;justify-content:center;">
+    <button id="aDark" aria-pressed="false">🌙 Dark mode</button>
+    <button id="aBig" aria-pressed="false">🔠 Bigger text</button>
+    <button id="aEasy" aria-pressed="false">🧸 Easy English</button>
+    <button id="aJp" aria-pressed="false">🇯🇵 日本語ヒント</button>
+    <button id="aPres" aria-pressed="false">🎬 Presentation</button>
+  </div>
 </div>
 <div id="jpPanel" class="box" style="display:none; margin:12px auto; max-width:820px;">
   <h3>日本語ヒント（かんたん）</h3>
@@ -1124,6 +1127,15 @@
     document.getElementById('jpEn').style.display = toEn ? 'block' : 'none';
     document.getElementById('jpJa').style.display = toEn ? 'none' : 'block';
     jpLang.textContent = toEn ? '🇯🇵 日本語にもどす' : '🇺🇸 Switch to English';
+  });
+  // Display menu: dark mode, bigger text, Easy English, Japanese hint, presentation
+  const displayBtn = document.getElementById('displayBtn');
+  const displayMenu = document.getElementById('displayMenu');
+  displayBtn.addEventListener('click', ()=>{
+    const open = displayMenu.style.display === 'none';
+    displayMenu.style.display = open ? 'flex' : 'none';
+    displayBtn.setAttribute('aria-expanded', open);
+    displayBtn.textContent = open ? '🖥️ Hide display options' : '🖥️ Display';
   });
   drawStars();
 </script>
