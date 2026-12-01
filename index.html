@@ -118,7 +118,11 @@
   .box b, .q b { cursor:pointer; border-radius:6px; padding:0 3px; transition:background .2s, color .2s; }
   .box b:hover, .q b:hover, .box b.hl, .q b.hl { background:#fff176; color:#222; }
   /* Accessibility */
-  .a11y { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:10px; background:#fff; border-bottom:2px solid #ddd; }
+  .a11y { position:fixed; right:0; top:45%; z-index:900; display:flex; flex-direction:row-reverse; align-items:flex-start; gap:0; }
+  #displayBtn { border-radius:14px 0 0 14px !important; writing-mode:vertical-rl; padding:14px 10px !important; }
+  #displayMenu { flex-direction:column !important; gap:8px !important; padding:10px; background:#fff; border:2px solid #7c5cff; border-right:none; border-radius:14px 0 0 14px; max-height:80vh; overflow-y:auto; }
+  #displayMenu button { white-space:nowrap; }
+  @media (max-width: 600px) { #displayBtn { padding:10px 8px !important; font-size:.85rem; } }
   .a11y button { border:2px solid #7c5cff; background:#fff; color:#4b2fa0; border-radius:999px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:.95rem; }
   .a11y button[aria-pressed=true] { background:#7c5cff; color:#fff; }
   body.dark { background:#1b1f2c; color:#eef0f5; }
@@ -139,7 +143,7 @@
   body.dark a { color:#8fd3ff; }
   body.dark footer { color:#b8bfd6; }
   body.dark summary { color:#ffd66b; }
-  body.dark .a11y { background:#1b1f2c; border-bottom-color:#444; }
+  body.dark #displayMenu { background:#1b1f2c; border-color:#8c7cff; }
   body.dark .a11y button { background:#2c3244; color:#ffd66b; border-color:#8c7cff; }
   body.dark .a11y button[aria-pressed=true] { background:#ffd66b; color:#1b1f2c; }
   body.dark button.act.on { background:#ffd66b; color:#1b1f2c; border-color:#ffd66b; }
@@ -194,7 +198,7 @@
 <div id="toast"></div>
 <div class="a11y" role="toolbar" aria-label="Display">
   <button id="displayBtn" aria-expanded="false" aria-controls="displayMenu">🖥️ Display</button>
-  <div id="displayMenu" style="display:none;width:100%;flex-wrap:wrap;gap:8px;justify-content:center;">
+  <div id="displayMenu" style="display:none;">
     <button id="aDark" aria-pressed="false">🌙 Dark mode</button>
     <button id="aBig" aria-pressed="false">🔠 Bigger text</button>
     <button id="aEasy" aria-pressed="false">🧸 Easy English</button>
