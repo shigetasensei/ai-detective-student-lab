@@ -67,6 +67,10 @@
   #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) scale(0.9); background:#7c5cff; color:#fff; padding:14px 22px; border-radius:999px; font-size:1.2rem; font-weight:700; box-shadow:0 8px 20px rgba(0,0,0,.18); opacity:0; transition:opacity .25s, transform .25s; pointer-events:none; z-index:20; }
   #toast.show { opacity:1; transform:translateX(-50%) scale(1); }
   #stars { font-weight:700; color:#fff; margin-top:8px; font-size:1.05rem; }
+  header { position:relative; }
+  header .famBtn { position:absolute; top:14px; right:14px; background:#fff; color:#1a1a1a; border:2px solid #fff; border-radius:999px; padding:8px 14px; font-weight:700; cursor:pointer; font-size:.95rem; }
+  header .famBtn.active { background:#1a1a1a; color:#fff; border-color:#1a1a1a; }
+  @media (max-width: 700px) { header .famBtn { position:static; display:block; margin:8px 0 0 auto; } }
   /* Phones and iPads */
   html { -webkit-text-size-adjust:100%; }
   @media (max-width: 1024px) {
@@ -241,6 +245,7 @@
   <p>Grade 5 · Think, check and choose before you trust</p>
   <div id="stars"></div>
   <button id="resetStars" style="margin-top:8px;font-size:.9rem;padding:4px 12px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;">↺ Reset stars</button>
+  <button class="famBtn" data-t="s10">📚 For families and teachers</button>
 </header>
 <div id="toast"></div>
 <div class="a11y" role="toolbar" aria-label="Display">
@@ -320,7 +325,6 @@
   <button data-t="s4">Lesson 2 · Check it live</button>
   <button data-t="s5">Good choices online</button>
   <button data-t="s6">PYP Exhibition Online Rule</button>
-  <button data-t="s10">For families and teachers</button>
 </nav>
 
 <main>
@@ -621,7 +625,7 @@
 </div>
 <script>
   // Navigation
-  const navBtns = document.querySelectorAll('nav button');
+  const navBtns = [...document.querySelectorAll('nav button'), document.querySelector('header .famBtn')];
   function go(id){
     document.querySelectorAll('main section').forEach(s=>s.classList.toggle('show', s.id===id));
     navBtns.forEach(b=>b.classList.toggle('active', b.dataset.t===id));
