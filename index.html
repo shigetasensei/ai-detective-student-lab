@@ -180,9 +180,6 @@
   main b, #jpPanel b { cursor:pointer; border-radius:6px; padding:0 3px; transition:background .2s, color .2s; }
   main b:hover, main b.hl, #jpPanel b:hover, #jpPanel b.hl { background:#fff176; color:#222; }
   body.present main b:hover, body.present main b.hl { background:#ffd500; color:#000; box-shadow:0 0 0 3px #ffd500; }
-  /* Read aloud button on every tab */
-  .readAloud { margin:6px 0 12px; }
-  .readAloud.on { background:#c4161c; color:#fff; border-color:#c4161c; }
   /* Be Internet/AI Smart badge */
   #badgeArea { background:#fff; border:6px solid #ffd23f; border-radius:24px; padding:20px; text-align:center; max-width:640px; margin:12px auto; }
   #badgeTitle { font-size:2rem; font-weight:800; color:#6a4bd6; }
@@ -1261,72 +1258,6 @@
     drawStars();
     cheer('↺ Stars reset');
   });
-  // Read aloud: a button at the top of each tab reads that tab in English (uses the device's own voice)
-  const raVoices = () => window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-  function pickEnglishVoice(){
-    const v = raVoices().filter(x => /^en[-_]/i.test(x.lang));
-    const preferred = /natural|neural|google|samantha|jenny|aria|zira|catherine|karen|serena|daniel/i;
-    return v.find(x => preferred.test(x.name) && /en[-_](US|CA|GB)/i.test(x.lang)) || v.find(x => /en[-_](US|CA|GB)/i.test(x.lang)) || v[0] || null;
-  }
-  let raQueue = [], raBtnActive = null, raRate = 0.95;
-  function raSetRate(v){ raRate = Number(v); document.querySelectorAll('select.raSpeed').forEach(x => x.value = String(raRate)); }
-  function raStop(){
-    raQueue = [];
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    if (raBtnActive) { raBtnActive.classList.remove('on'); raBtnActive.textContent = '🔊 Read aloud'; raBtnActive = null; }
-  }
-  function raSpeakNext(){
-    if (!raQueue.length) { raStop(); return; }
-    const u = new SpeechSynthesisUtterance(raQueue.shift());
-    const voice = pickEnglishVoice();
-    if (voice) u.voice = voice;
-    u.lang = 'en-US'; u.rate = raRate; u.pitch = 1;
-    u.onend = raSpeakNext;
-    u.onerror = raSpeakNext;
-    window.speechSynthesis.speak(u);
-  }
-  function raText(section){
-    const clone = section.cloneNode(true);
-    clone.querySelectorAll('button, input, textarea, select, svg, script, style, .readAloud, .noprint, figure, img').forEach(el => el.remove());
-    return clone.innerText.replace(/\s+/g, ' ').trim();
-  }
-  function raChunks(text){
-    const raw = text.split(/([.!?])\s+/);
-    const parts = [];
-    for (let i = 0; i < raw.length; i += 2) parts.push((raw[i] + (raw[i+1] || '')).trim());
-    const out = []; let cur = '';
-    parts.forEach(p => { if ((cur + ' ' + p).length > 220) { if (cur) out.push(cur.trim()); cur = p; } else { cur = cur ? cur + ' ' + p : p; } });
-    if (cur.trim()) out.push(cur.trim());
-    return out;
-  }
-  document.querySelectorAll('main section').forEach(sec => {
-    const h = sec.querySelector('h2');
-    if (!h || !('speechSynthesis' in window)) return;
-    const btn = document.createElement('button');
-    btn.className = 'act readAloud';
-    btn.textContent = '🔊 Read aloud';
-    btn.addEventListener('click', () => {
-      if (raBtnActive === btn) { raStop(); return; }
-      raStop();
-      raBtnActive = btn;
-      btn.classList.add('on');
-      btn.textContent = '⏹ Stop reading';
-      raQueue = raChunks(raText(sec));
-      raSpeakNext();
-    });
-    const speed = document.createElement('select');
-    speed.className = 'raSpeed readAloud';
-    speed.setAttribute('aria-label', 'Read aloud speed');
-    speed.style.cssText = 'margin-left:8px;font-size:1rem;padding:8px;border-radius:10px;border:2px solid #1a1a1a;';
-    speed.innerHTML = '<option value="0.7">🐢 Slow</option><option value="0.95">Normal</option><option value="1.2">🐇 Fast</option>';
-    speed.value = String(raRate);
-    speed.addEventListener('change', () => raSetRate(speed.value));
-    h.insertAdjacentElement('afterend', btn);
-    btn.insertAdjacentElement('afterend', speed);
-  });
-  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
-  // Stop reading when a student changes tab
-  navBtns.forEach(b => b.addEventListener('click', raStop));
   // Presentation mode: one tab at a time, arrow keys to move
   const aPres = document.getElementById('aPres');
   const presPrev = document.getElementById('presPrev');
