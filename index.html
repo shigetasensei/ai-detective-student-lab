@@ -1268,7 +1268,8 @@
     const preferred = /natural|neural|google|samantha|jenny|aria|zira|catherine|karen|serena|daniel/i;
     return v.find(x => preferred.test(x.name) && /en[-_](US|CA|GB)/i.test(x.lang)) || v.find(x => /en[-_](US|CA|GB)/i.test(x.lang)) || v[0] || null;
   }
-  let raQueue = [], raBtnActive = null;
+  let raQueue = [], raBtnActive = null, raRate = 0.95;
+  function raSetRate(v){ raRate = Number(v); document.querySelectorAll('select.raSpeed').forEach(x => x.value = String(raRate)); }
   function raStop(){
     raQueue = [];
     if (window.speechSynthesis) window.speechSynthesis.cancel();
@@ -1279,7 +1280,7 @@
     const u = new SpeechSynthesisUtterance(raQueue.shift());
     const voice = pickEnglishVoice();
     if (voice) u.voice = voice;
-    u.lang = 'en-US'; u.rate = 0.95; u.pitch = 1;
+    u.lang = 'en-US'; u.rate = raRate; u.pitch = 1;
     u.onend = raSpeakNext;
     u.onerror = raSpeakNext;
     window.speechSynthesis.speak(u);
@@ -1313,7 +1314,15 @@
       raQueue = raChunks(raText(sec));
       raSpeakNext();
     });
+    const speed = document.createElement('select');
+    speed.className = 'raSpeed readAloud';
+    speed.setAttribute('aria-label', 'Read aloud speed');
+    speed.style.cssText = 'margin-left:8px;font-size:1rem;padding:8px;border-radius:10px;border:2px solid #1a1a1a;';
+    speed.innerHTML = '<option value="0.7">🐢 Slow</option><option value="0.95">Normal</option><option value="1.2">🐇 Fast</option>';
+    speed.value = String(raRate);
+    speed.addEventListener('change', () => raSetRate(speed.value));
     h.insertAdjacentElement('afterend', btn);
+    btn.insertAdjacentElement('afterend', speed);
   });
   if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
   // Stop reading when a student changes tab
