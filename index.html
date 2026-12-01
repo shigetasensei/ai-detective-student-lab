@@ -452,8 +452,8 @@
 <!-- EXHIBITION RULE -->
 <section id='s6'>
   <h2>PYP Exhibition Rule</h2>
-  <div class='box'><b>Big idea:</b> Every fact in my PYP Exhibition needs WHO, WHEN and WHERE. My rule also follows The CA Way.</div>
-  <div class='box'><b>The CA Way:</b> <b>Safe</b>: we use our bodies and materials in expected ways. <b>Respectful</b>: we use kind words and actions and follow teacher directions. <b>Responsible</b>: we take care of ourselves and our school.</div>
+  <div class='box'><b>Big idea:</b> Every fact in my PYP Exhibition needs WHO, WHEN and WHERE. My rule also follows The CA Way: Digital.</div>
+  <div class='box'><b>🌐 The CA Way: Digital.</b> Your rule follows the Digital section above: Safe, Respectful and Responsible online.</div>
   <p><b>Step 1.</b> Tap a word or phrase in the word bank to fill each blank in your rule. Tap a filled blank to clear it.</p>
   <div class='q' id='ruleSentence'></div>
   <p><b>Step 2.</b> Word bank</p>
@@ -783,7 +783,7 @@
     digital: {label:'Online', chips:['protect my YAPPY and not share it','tell an adult if I see something inappropriate','use kind, caring and positive words','stay on the expected website for my lesson']}
   };
   const RULE_LINES = [
-    ['My PYP Exhibition rule (The CA Way: ', {s:'value'}, ')'],
+    ['My PYP Exhibition rule (The CA Way: Digital, ', {s:'value'}, ')'],
     ['Every fact I use will have ', {s:'source'}, '.'],
     ['I will check it with ', {s:'check'}, ' before I trust an AI answer.'],
     ['If I am not sure, I will ask ', {s:'adult'}, ' before I share.'],
@@ -956,7 +956,7 @@
   document.getElementById('rulePrint').addEventListener('click', ()=>{ window.print(); });
   function updateBadge(){
     const el = document.getElementById('badgeValue');
-    if (el) el.textContent = ruleFilled.value ? 'The CA Way: ' + ruleFilled.value : '(Choose your CA Way value in the rule above)';
+    if (el) el.textContent = ruleFilled.value ? 'The CA Way: Digital, ' + ruleFilled.value : '(Choose your CA Way value in the rule above)';
     const rr = document.getElementById('badgeRule');
     if (rr) rr.textContent = 'PYP Exhibition Rule\n' + ruleText();
   }
