@@ -182,6 +182,13 @@
   #badgeValue { font-size:1.3rem; color:#2e7d4f; margin:4px 0 10px; }
   #badgeCanvas { width:100%; max-width:600px; border:3px dashed #7fd1ff; border-radius:16px; background:#fff; display:block; margin:0 auto; }
   #badgeRule { text-align:left; font-size:1.05rem; line-height:1.6; white-space:pre-line; margin-top:10px; padding:8px 12px; border:2px solid #ffd23f; border-radius:12px; background:#fffdf3; color:#222; }
+  #trophyBox { margin:12px auto; max-width:420px; }
+  #trophySvg { width:100%; max-width:340px; display:block; margin:0 auto; background:#fff; border-radius:16px; border:3px dashed #9e9ea8; touch-action:manipulation; }
+  #trophySvg .tp { fill:#ffffff; stroke:#1a1a1a; stroke-width:5; stroke-linejoin:round; cursor:pointer; }
+  #trophySvg .tp:hover { opacity:.85; }
+  #trophySvg .tsticker { cursor:pointer; }
+  #trophyLabel { font-family:sans-serif; font-weight:700; fill:#1a1a1a; }
+  #trophyBox .btns button.on { background:#c4161c; color:#fff; border-color:#c4161c; }
   #badgeName { width:100%; max-width:360px; margin-top:10px; font-size:1.2rem; text-align:center; }
   @media print {
     body * { visibility:hidden; }
@@ -538,7 +545,7 @@
   <p><b>Step 3.</b> Download your rule and post it to Toddle. If the download does not work, use Copy rule and paste it into Toddle.</p>
   <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button><button class='act' id='rulePrint'>🖨️ Print rule + badge</button></div>
   <div class='fb' id='ruleFb'></div>
-  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your finished rule is printed on your badge. Pick a drawing tool, draw a cute picture in the box, add stamps or words, write your name, then tap Print as PDF. In the print window, choose Save as PDF.</div>
+  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your finished rule is printed on your badge. Draw a cute picture in the box, then colour your trophy and add stickers. Write your name on the trophy plinth, then tap Print as PDF. In the print window, choose Save as PDF.</div>
   <div id='badgeArea'>
     <div id='badgeTitle'>⭐ Be Internet/AI Smart ⭐</div>
     <div id='badgeValue'></div>
@@ -548,6 +555,23 @@
     <div class='btns noprint' id='badgeStamps' style='justify-content:center;flex-wrap:wrap;'><button class='act' data-stamp='⭐'>⭐</button><button class='act' data-stamp='🌈'>🌈</button><button class='act' data-stamp='🐱'>🐱</button><button class='act' data-stamp='🐶'>🐶</button><button class='act' data-stamp='🦋'>🦋</button><button class='act' data-stamp='🌸'>🌸</button><button class='act' data-stamp='🚀'>🚀</button><button class='act' data-stamp='❤️'>❤️</button><button class='act' data-stamp='🤖'>🤖</button><button class='act' data-stamp='📚'>📚</button><button class='act' data-stamp='🔒'>🔒</button></div>
     <input type='text' class='noprint' id='badgeText' placeholder='Type words, then tap the canvas (Text tool)' style='max-width:460px;'>
     <div id='badgeRule'></div>
+    <div id='trophyBox'>
+      <div class='btns noprint' id='trophyModes' style='justify-content:center;flex-wrap:wrap;'><button class='act on' data-tmode='fill'>🪣 Colour</button><button class='act' data-tmode='sticker'>⭐ Stickers</button><button class='act' id='trophyUndo'>↩️ Undo</button><button class='act' id='trophyReset'>🔄 Start again</button></div>
+      <div class='btns noprint' id='trophyColors' style='justify-content:center;flex-wrap:wrap;'><button class='act' data-tcol='#c4161c' style='background:#c4161c;color:#c4161c;'>🟥</button><button class='act' data-tcol='#f5b700' style='background:#f5b700;color:#f5b700;'>🟨</button><button class='act' data-tcol='#2e8b57' style='background:#2e8b57;color:#2e8b57;'>🟩</button><button class='act' data-tcol='#1e90ff' style='background:#1e90ff;color:#1e90ff;'>🟦</button><button class='act' data-tcol='#7c5cff' style='background:#7c5cff;color:#7c5cff;'>🟪</button><button class='act' data-tcol='#9e9ea8' style='background:#9e9ea8;color:#9e9ea8;'>⬜</button><button class='act' data-tcol='#1a1a1a' style='background:#1a1a1a;color:#1a1a1a;'>⬛</button><button class='act' data-tcol='#ffffff' style='background:#fff;color:#1a1a1a;'>🤍</button></div>
+      <div class='btns noprint' id='trophyStickers' style='justify-content:center;flex-wrap:wrap;display:none;'><button class='act' data-tsticker='⭐'>⭐</button><button class='act' data-tsticker='🏅'>🏅</button><button class='act' data-tsticker='🎉'>🎉</button><button class='act' data-tsticker='🦁'>🦁</button><button class='act' data-tsticker='🚀'>🚀</button><button class='act' data-tsticker='❤️'>❤️</button><button class='act' data-tsticker='🌈'>🌈</button><button class='act' data-tsticker='🐬'>🐬</button></div>
+      <svg id='trophySvg' viewBox='0 0 300 330' role='img' aria-label='Trophy to colour in'>
+        <path class='tp' id='tHL' d='M92 92 C44 92 44 172 100 182'/>
+        <path class='tp' id='tHR' d='M208 92 C256 92 256 172 200 182'/>
+        <path class='tp' id='tCup' d='M85 40 H215 V130 C215 190 185 210 150 210 C115 210 85 190 85 130 Z'/>
+        <polygon id='tStar' class='tp' points='150,94 155.9,109.9 172.8,110.6 159.5,121.1 164.1,137.4 150,128 135.9,137.4 140.5,121.1 127.2,110.6 144.1,109.9' style='fill:#ffffff;'/>
+        <rect class='tp' id='tStem' x='135' y='210' width='30' height='44'/>
+        <rect class='tp' id='tBase' x='100' y='254' width='100' height='22' rx='6'/>
+        <rect class='tp' id='tPlinth' x='78' y='276' width='144' height='44' rx='6'/>
+        <text id='trophyLabel' x='150' y='304' text-anchor='middle' font-size='15'>My name</text>
+      </svg>
+      <p class='noprint' style='font-size:.95rem;margin:6px 0 0;'>Tap a part of the trophy to colour it. Tap 🎨 Colour first, then pick a colour. Tap ⭐ Stickers to add stickers.</p>
+      <input type='text' class='noprint' id='trophyName' placeholder='Type your name for the plinth' style='max-width:360px;margin-top:6px;'>
+    </div>
     <input type='text' id='badgeName' placeholder='My name'>
   </div>
   <div class='btns noprint'><button class='act' id='badgeClear'>🗑️ Clear drawing</button><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
@@ -1037,6 +1061,66 @@
   document.getElementById('badgeClear').addEventListener('click', badgeClear);
   document.getElementById('badgePrint').addEventListener('click', ()=>{ window.print(); });
   document.getElementById('rulePrint').addEventListener('click', ()=>{ window.print(); });
+  // Trophy: students colour the parts of the trophy and add stickers
+  const trophySvg = document.getElementById('trophySvg');
+  const trophyOriginal = trophySvg.innerHTML;
+  let trophyMode = 'fill', trophyColor = '#c4161c', trophySticker = '⭐';
+  const trophyHistory = [];
+  function trophySave(){ trophyHistory.push(trophySvg.innerHTML); if (trophyHistory.length > 40) trophyHistory.shift(); }
+  function trophyPoint(e){
+    const pt = trophySvg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(trophySvg.getScreenCTM().inverse());
+  }
+  trophySvg.addEventListener('click', e=>{
+    const t = e.target;
+    if (trophyMode === 'fill' && t.classList && t.classList.contains('tp')) {
+      trophySave();
+      t.style.fill = trophyColor;
+    } else if (trophyMode === 'sticker') {
+      if (t.classList && t.classList.contains('tsticker')) { trophySave(); t.remove(); return; }
+      const p = trophyPoint(e);
+      if (p.y < 0 || p.y > 330 || p.x < 0 || p.x > 300) return;
+      trophySave();
+      const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tx.setAttribute('x', p.x.toFixed(1));
+      tx.setAttribute('y', p.y.toFixed(1));
+      tx.setAttribute('text-anchor', 'middle');
+      tx.setAttribute('dominant-baseline', 'middle');
+      tx.setAttribute('font-size', '34');
+      tx.setAttribute('class', 'tsticker');
+      tx.textContent = trophySticker;
+      trophySvg.appendChild(tx);
+    }
+  });
+  document.querySelectorAll('#trophyModes button[data-tmode]').forEach(b=>b.addEventListener('click', ()=>{
+    trophyMode = b.dataset.tmode;
+    document.querySelectorAll('#trophyModes button[data-tmode]').forEach(x=>x.classList.toggle('on', x===b));
+    document.getElementById('trophyColors').style.display = trophyMode === 'fill' ? 'flex' : 'none';
+    document.getElementById('trophyStickers').style.display = trophyMode === 'sticker' ? 'flex' : 'none';
+  }));
+  document.querySelectorAll('#trophyColors button[data-tcol]').forEach(b=>b.addEventListener('click', ()=>{
+    trophyColor = b.dataset.tcol;
+    document.querySelectorAll('#trophyColors button[data-tcol]').forEach(x=>x.classList.toggle('on', x===b));
+  }));
+  document.querySelectorAll('#trophyStickers button[data-tsticker]').forEach(b=>b.addEventListener('click', ()=>{
+    trophySticker = b.dataset.tsticker;
+    document.querySelectorAll('#trophyStickers button[data-tsticker]').forEach(x=>x.classList.toggle('on', x===b));
+  }));
+  document.getElementById('trophyUndo').addEventListener('click', ()=>{
+    const prev = trophyHistory.pop();
+    if (prev !== undefined) trophySvg.innerHTML = prev;
+  });
+  document.getElementById('trophyReset').addEventListener('click', ()=>{
+    trophySave();
+    trophySvg.innerHTML = trophyOriginal;
+    document.getElementById('trophyName').value = '';
+    document.getElementById('trophyLabel').textContent = 'My name';
+  });
+  document.getElementById('trophyName').addEventListener('input', e=>{
+    const v = e.target.value.trim();
+    document.getElementById('trophyLabel').textContent = v || 'My name';
+  });
   function updateBadge(){
     const el = document.getElementById('badgeValue');
     if (el) el.textContent = ruleFilled.value ? 'The CA Way: Digital, ' + ruleFilled.value : '(Choose your CA Way value in the rule above)';
