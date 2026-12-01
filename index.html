@@ -161,6 +161,8 @@
   #presentBar button { font-size:1.15rem; padding:10px 18px; border-radius:12px; border:2px solid #fff; background:#2e8b57; color:#fff; font-weight:700; cursor:pointer; }
   #presentBar button:disabled { opacity:.4; cursor:default; }
   #presentBar span { font-size:1.05rem; text-align:center; }
+  #presentBar #hlBtn[aria-pressed=true] { background:#ffd500; border-color:#ffd500; color:#000; }
+  mark.hlmark { background:#ffd500; color:#000; border-radius:3px; padding:0 2px; }
   body.present nav { display:none; }
   body.present main { max-width:1000px; padding-bottom:110px; }
   body.present section { font-size:1.3rem; padding:36px; min-height:60vh; }
@@ -544,6 +546,8 @@
   <button id="presPrev">◀ Back</button>
   <span id="presCount"></span>
   <button id="presNext">Next ▶</button>
+  <button id="hlBtn" aria-pressed="false">🖍️ Highlighter</button>
+  <button id="hlClear">🧽 Clear marks</button>
 </div>
 <script>
   // Navigation
@@ -1225,6 +1229,51 @@
     else if (e.key === 'Escape') aPres.click();
   });
   updatePres();
+  // Highlighter in presentation mode: turn it on, then select any text on any tab to mark it
+  const hlBtn = document.getElementById('hlBtn');
+  let hlOn = false;
+  hlBtn.addEventListener('click', ()=>{
+    hlOn = !hlOn;
+    hlBtn.setAttribute('aria-pressed', hlOn);
+    hlBtn.textContent = hlOn ? '🖍️ Highlighter: on' : '🖍️ Highlighter';
+    window.getSelection().removeAllRanges();
+  });
+  document.getElementById('hlClear').addEventListener('click', ()=>{
+    document.querySelectorAll('mark.hlmark').forEach(m=>{
+      const parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+  });
+  function hlSelection(){
+    if (!hlOn) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    const main = document.querySelector('main');
+    if (!main.contains(range.commonAncestorContainer)) return;
+    const root = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.textContent.trim() && range.intersectsNode(n)) nodes.push(n);
+    }
+    nodes.forEach(n=>{
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      if (n === range.startContainer) r.setStart(n, range.startOffset);
+      if (n === range.endContainer) r.setEnd(n, range.endOffset);
+      if (r.collapsed) return;
+      const m = document.createElement('mark');
+      m.className = 'hlmark';
+      try { r.surroundContents(m); } catch (e) {}
+    });
+    sel.removeAllRanges();
+  }
+  document.addEventListener('mouseup', hlSelection);
+  document.addEventListener('touchend', ()=>setTimeout(hlSelection, 50));
   // Japanese / English switch for the help panel
   const jpLang = document.getElementById('jpLang');
   jpLang.addEventListener('click', ()=>{
