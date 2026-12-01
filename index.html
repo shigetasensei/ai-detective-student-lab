@@ -260,13 +260,9 @@
 <section id="s1">
   <h2>Real or AI?</h2>
   <div class="box"><b>Big idea:</b> You cannot always tell by looking or listening. Think about how you decided.</div>
-  <div class="q"><b>Item 1:</b> A photo of a snowy mountain village with a sign in Japanese and English.</div>
-  <div class="btns" data-vote="1"><button class="act">Real</button><button class="act">AI</button></div>
-  <div class="q"><b>Item 2:</b> A sentence: "Our school's robot team designed a new gripper that works underwater."</div>
-  <div class="btns" data-vote="2"><button class="act">Real</button><button class="act">AI</button></div>
-  <div class="q"><b>Item 3:</b> A voice message that sounds like a friend asking you to send them money.</div>
-  <div class="btns" data-vote="3"><button class="act">Real</button><button class="act">AI</button></div>
-  <div class="fb" id="voteFb"></div>
+  <div class="box"><b>Score:</b> <span id="vScore">0</span> / <span id="vTotal">7</span> · Tap Real or AI on each card, then read the reason.</div>
+  <div id="vList"></div>
+  <div class="fb" id="vBadge"></div>
   <div class="box"><b>Reflect:</b> Which clue made you decide? Could the clue be faked? Write one idea in the box below.</div>
   <textarea id="reflect1" placeholder="My clue was..."></textarea>
 </section>
@@ -391,6 +387,52 @@
       fb.innerHTML = (right?'Correct. ':'Not quite. The answer is ' + voteAns[id] + '. ') + voteWhy[id];
     }));
   });
+
+  // Lesson 1: real or AI (7 items with score)
+  const vItems = [
+    {k:'AI', p:'🎙️ Voice message', t:'"Hi, it is me! I lost my phone. Send money to this account right now, please."', why:'Voices can be copied. Never send money because of one message. Call the person on a number you already know.'},
+    {k:'Real', p:'🔬 Sentence', t:'"Our school\'s robot team designed a new gripper that works underwater."', why:'This can be checked: ask who wrote it, and find the team\'s own page or a date.'},
+    {k:'AI', p:'🏔️ Photo', t:'A snowy mountain village with a sign in Japanese and English, where the letters look blurry and do not quite match.', why:'Look at signs, hands and small details. Blurry or odd letters are a clue, but a photo can still be real.'},
+    {k:'Real', p:'🗻 Fact', t:'"Mount Fuji is in Shizuoka and Yamanashi prefectures."', why:'A fact like this can be checked in an official or encyclopedia source with a date and author.'},
+    {k:'AI', p:'🐧 Picture', t:'A penguin wearing a tiny red scarf, standing in a sandy desert.', why:'Too unusual to be a real photo. It is a fun picture, so check the label before you share.'},
+    {k:'Real', p:'🏫 Notice', t:'"Kobe is the capital city of Hyogo Prefecture."', why:'Check WHO wrote it and WHEN. An official city or prefecture page is a strong source.'},
+    {k:'AI', p:'🖼️ Photo', t:'A school poster with six fingers on one hand, and words that do not spell real words.', why:'Extra fingers and nonsense words are common signs of AI-made images.'}
+  ];
+  let vScore = 0, vDone = 0;
+  function renderVote(){
+    const list = document.getElementById('vList');
+    if (!list) return;
+    list.innerHTML = '';
+    vItems.forEach((it, i)=>{
+      const card = document.createElement('div');
+      card.className = 'q';
+      card.innerHTML = '<b>Item ' + (i+1) + ': ' + it.p + '</b><div>' + it.t + '</div><div class="btns"><button class="act">🙂 Real</button><button class="act">🤖 AI</button></div><div class="fb"></div>';
+      const fb = card.querySelector('.fb');
+      card.querySelectorAll('button').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          if (card.dataset.done) return;
+          card.dataset.done = '1';
+          const pick = b.textContent.includes('Real') ? 'Real' : 'AI';
+          const right = pick === it.k;
+          b.classList.add('on');
+          card.querySelectorAll('button').forEach(x=>x.disabled=true);
+          vDone++;
+          if (right) { vScore++; addStar(1); }
+          fb.className = 'fb ' + (right ? 'good' : 'bad');
+          fb.innerHTML = (right ? 'Correct! ' : 'Not quite. It is ' + it.k + '. ') + it.why;
+          document.getElementById('vScore').textContent = vScore;
+          if (vDone === vItems.length) {
+            const badge = document.getElementById('vBadge');
+            badge.className = 'fb good';
+            badge.innerHTML = vScore >= 6 ? '🏅 Super Detective badge! You spotted the fakes.' : vScore >= 4 ? '🥈 Good detective! Look again at the ones you missed.' : '🔁 Try again: read each reason and look for the clues.';
+          }
+        });
+      });
+      list.appendChild(card);
+    });
+    document.getElementById('vTotal').textContent = vItems.length;
+  }
+  renderVote();
 
   // Lesson 1: sort it
   const cards = [
