@@ -417,12 +417,8 @@
   <h2>Good choices on websites and AI chats</h2>
   <div class="box"><b>Big idea:</b> Websites and games are designed to get your attention, and sometimes your information. <b>Our concern:</b> sharing personal details with a site that should not have them.</div>
   <p><b>Pause · Check · Choose.</b> For each case, pick the safe choice.</p>
-  <div class="q">A quiz says: "Enter your birthday and school to unlock your prize!"</div>
-  <div class="btns" data-c="1"><button class="act">Enter my details</button><button class="act">Close it and tell an adult</button></div>
-  <div class="q">An AI chat asks: "What is your home address so I can help you better?"</div>
-  <div class="btns" data-c="2"><button class="act">Type my address</button><button class="act">Do not share it and tell an adult</button></div>
-  <div class="q">A pop-up says: "Only 2 minutes left! Click now or lose everything!"</div>
-  <div class="btns" data-c="3"><button class="act">Click quickly</button><button class="act">Pause and close it</button></div>
+  <div class="btns" id="gcModes"><button class="act" data-m="easy">🌱 Easy</button><button class="act" data-m="normal">⭐ Normal</button><button class="act" data-m="hard">🔥 Hard</button></div>
+  <div id="gcCases"></div>
   <div class="fb" id="choiceFb"></div>
 </section>
 
@@ -656,6 +652,62 @@
     }));
   });
 
+  // Good choices: Easy / Normal / Hard
+  const gcSets = {
+    easy: [
+      {q:'A quiz says: Enter your birthday and school to unlock your prize!', o:['Enter my details','Close it and tell an adult'], c:1, why:'Never share birthday or school details to get a prize. Close the page and tell an adult.', hint:'Hint: a prize that asks for personal details is a warning sign.'},
+      {q:'An AI chat asks: What is your home address so I can help you better?', o:['Type my address','Do not share it and tell an adult'], c:1, why:'Do not share your home address with any AI tool. A helpful answer does not need it.', hint:'Hint: a helpful answer does not need your home address.'},
+      {q:'A pop-up says: Only 2 minutes left! Click now or lose everything!', o:['Click quickly','Pause and close it'], c:1, why:'Pause. Urgency is a trick to stop you thinking. Close the pop-up.', hint:'Hint: hurry is a trick. Take a breath first.'}
+    ],
+    normal: [
+      {q:'A quiz says: Enter your birthday and school to unlock your prize!', o:['Enter my details','Close it and tell an adult'], c:1, why:'Never share birthday or school details to get a prize. Close the page and tell an adult.'},
+      {q:'An AI chat asks: What is your home address so I can help you better?', o:['Type my address','Do not share it and tell an adult'], c:1, why:'Do not share your home address with any AI tool. A helpful answer does not need it.'},
+      {q:'A pop-up says: Only 2 minutes left! Click now or lose everything!', o:['Click quickly','Pause and close it'], c:1, why:'Pause. Urgency is a trick to stop you thinking. Close the pop-up.'}
+    ],
+    hard: [
+      {q:'A website offers free game coins if you type your email and password.', o:['Type my email and password','Close it and tell an adult','Share the link with friends to get more coins'], c:1, why:'Free coins for a password is a trick. Close the site and tell an adult.'},
+      {q:'A chat friend asks for your school login so they can help you join a game.', o:['Send my login','Send only my username','Do not share it, and ask a teacher first'], c:2, why:'Logins are private, even for friends. Ask a teacher first.'},
+      {q:'An AI chat says: Tell me your full name and school, and I will make your homework better.', o:['Share my name and school','Share only my first name','Use a made-up name and an example instead'], c:2, why:'Your real name and school are personal information. A made-up example works just as well.'},
+      {q:'An online club asks for a photo of you before you can join.', o:['Send a photo','Send a photo with the school sign behind me','Ask a parent or teacher first'], c:2, why:'Photos can show where you are. Ask a parent or teacher before you share.'},
+      {q:'A pop-up says: Your device is infected! Call this number now.', o:['Call the number','Download the cleaner it offers','Close it, and ask an adult to check'], c:2, why:'Pop-ups that scare you are a common trick. Close it and ask an adult to check.'},
+      {q:'A post says: Share this to win a prize, then log in with your password.', o:['Log in with my password','Log in with a friend account','Close it. Never enter a password to win a prize'], c:2, why:'A real prize never needs your password. Close it and tell an adult.'}
+    ]
+  };
+  function renderGood(mode){
+    const box = document.getElementById('gcCases');
+    const fbAll = document.getElementById('choiceFb');
+    fbAll.className = 'fb'; fbAll.innerHTML = '';
+    box.innerHTML = '';
+    gcSets[mode].forEach(cs=>{
+      const card = document.createElement('div');
+      card.className = 'q';
+      card.innerHTML = '<div>' + cs.q + '</div>' + (cs.hint ? '<p style="margin:6px 0;font-size:.95rem;">' + cs.hint + '</p>' : '') + '<div class="btns"></div><div class="fb"></div>';
+      const btns = card.querySelector('.btns');
+      const fb = card.querySelector('.fb');
+      cs.o.forEach((label, idx)=>{
+        const b = document.createElement('button');
+        b.className = 'act';
+        b.textContent = label;
+        b.addEventListener('click', ()=>{
+          if (card.dataset.done) return;
+          card.dataset.done = '1';
+          const right = idx === cs.c;
+          b.classList.add('on');
+          card.querySelectorAll('button').forEach(x=>x.disabled=true);
+          fb.className = 'fb ' + (right ? 'good' : 'bad');
+          fb.innerHTML = (right ? 'Safe choice! ' : 'Pause and think. ') + cs.why;
+        });
+        btns.appendChild(b);
+      });
+      box.appendChild(card);
+    });
+  }
+  document.querySelectorAll('#gcModes button').forEach(b=>b.addEventListener('click', ()=>{
+    document.querySelectorAll('#gcModes button').forEach(x=>x.classList.toggle('on', x===b));
+    renderGood(b.dataset.m);
+  }));
+  document.querySelector('#gcModes button[data-m="easy"]').classList.add('on');
+  renderGood('easy');
   // Exhibition rule
   $('mk').onclick=()=>{
     const r1=$('r1').value.trim()||'a source I have checked';
