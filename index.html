@@ -427,15 +427,17 @@
 </section>
 
 <!-- EXHIBITION RULE -->
-<section id="s6">
+<section id='s6'>
   <h2>PYP Exhibition Rule</h2>
-  <div class="box"><b>Big idea:</b> Every fact in my PYP Exhibition needs WHO, WHEN and WHERE.</div>
-  <p>Finish the sentence, then copy it into your exhibition notes.</p>
-  <p>Every fact I use will have <input type="text" id="r1" placeholder="a source"> ...</p>
-  <p>I will check the <input type="text" id="r2" placeholder="WHO / WHEN / WHERE"> before I trust an AI answer.</p>
-  <p>If I am not sure, I will ask <input type="text" id="r3" placeholder="a trusted adult"> before I share.</p>
-  <div class="btns"><button class="act" id="mk">Show my rule</button><button class="act" id="cp">Copy rule</button></div>
-  <div class="q" id="rule" style="display:none"></div>
+  <div class='box'><b>Big idea:</b> Every fact in my PYP Exhibition needs WHO, WHEN and WHERE. My rule also follows The CA Way.</div>
+  <div class='box'><b>The CA Way:</b> <b>Safe</b>: we use our bodies and materials in expected ways. <b>Respectful</b>: we use kind words and actions and follow teacher directions. <b>Responsible</b>: we take care of ourselves and our school.</div>
+  <p><b>Step 1.</b> Tap a word or phrase in the word bank to fill each blank in your rule. Tap a filled blank to clear it.</p>
+  <div class='q' id='ruleSentence'></div>
+  <p><b>Step 2.</b> Word bank</p>
+  <div id='bankWrap'></div>
+  <p><b>Step 3.</b> Download your rule and post it to Toddle. If the download does not work, use Copy rule and paste it into Toddle.</p>
+  <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button></div>
+  <div class='fb' id='ruleFb'></div>
 </section>
 
 </main>
@@ -712,19 +714,99 @@
   }));
   document.querySelector('#gcModes button[data-m="easy"]').classList.add('on');
   renderGood('easy');
-  // Exhibition rule
-  $('mk').onclick=()=>{
-    const r1=$('r1').value.trim()||'a source I have checked';
-    const r2=$('r2').value.trim()||'WHO, WHEN and WHERE';
-    const r3=$('r3').value.trim()||'a trusted adult';
-    const el=$('rule'); el.style.display='block';
-    el.innerHTML='<b>My rule:</b> Every fact I use will have '+r1+'. I will check '+r2+' before I trust an AI answer. If I am not sure, I will ask '+r3+' before I share.';
+  // PYP Exhibition Rule: word bank builder
+  const RULE_SLOTS = {
+    value: {label:'CA Way value', chips:['Safe','Respectful','Responsible']},
+    source: {label:'Source', chips:['a source I have checked','a book with an author and date','an official website','a page with WHO, WHEN and WHERE']},
+    check: {label:'Check', chips:['WHO, WHEN and WHERE','two different sources','the original page, not a copy']},
+    adult: {label:'Adult', chips:['a trusted adult','my teacher','my parent or guardian']},
+    digital: {label:'Online', chips:['protect my YAPPY and not share it','tell an adult if I see something inappropriate','use kind, caring and positive words','stay on the expected website for my lesson']}
   };
-  $('cp').onclick=()=>{
-    const t=$('rule').textContent.replace('My rule:','').trim();
-    if(!t){ return; }
-    try{ navigator.clipboard.writeText(t); }catch(e){}
-  };
+  const RULE_LINES = [
+    ['My PYP Exhibition rule (The CA Way: ', {s:'value'}, ')'],
+    ['Every fact I use will have ', {s:'source'}, '.'],
+    ['I will check it with ', {s:'check'}, ' before I trust an AI answer.'],
+    ['If I am not sure, I will ask ', {s:'adult'}, ' before I share.'],
+    ['Online, I will ', {s:'digital'}, '.']
+  ];
+  const ruleFilled = {};
+  function ruleText(){
+    return RULE_LINES.map(line=>line.map(p=>typeof p === 'string' ? p : (ruleFilled[p.s] || '___')).join('')).join('\n');
+  }
+  function renderRule(){
+    const box = document.getElementById('ruleSentence');
+    box.innerHTML = '';
+    RULE_LINES.forEach(line=>{
+      const row = document.createElement('div');
+      row.style.margin = '6px 0';
+      line.forEach(p=>{
+        if (typeof p === 'string') { row.appendChild(document.createTextNode(p)); return; }
+        const b = document.createElement('button');
+        b.className = 'chip' + (ruleFilled[p.s] ? ' sel' : '');
+        b.textContent = ruleFilled[p.s] || '[' + RULE_SLOTS[p.s].label + ']';
+        b.title = 'Tap to clear';
+        b.addEventListener('click', ()=>{ delete ruleFilled[p.s]; renderAll(); });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+  function renderBank(){
+    const wrap = document.getElementById('bankWrap');
+    wrap.innerHTML = '';
+    Object.keys(RULE_SLOTS).forEach(key=>{
+      const g = document.createElement('div');
+      g.style.margin = '10px 0';
+      const title = document.createElement('div');
+      title.innerHTML = '<b>' + RULE_SLOTS[key].label + ':</b>';
+      g.appendChild(title);
+      RULE_SLOTS[key].chips.forEach(c=>{
+        const ch = document.createElement('span');
+        ch.className = 'chip' + (ruleFilled[key] === c ? ' sel' : '');
+        ch.textContent = c;
+        ch.addEventListener('click', ()=>{ ruleFilled[key] = c; renderAll(); });
+        g.appendChild(ch);
+      });
+      wrap.appendChild(g);
+    });
+  }
+  function renderAll(){ renderRule(); renderBank(); }
+  function ruleMissing(){ return Object.keys(RULE_SLOTS).filter(k=>!ruleFilled[k]); }
+  function ruleWarn(missing){
+    const fb = document.getElementById('ruleFb');
+    fb.className = 'fb bad';
+    fb.innerHTML = 'Fill every blank first. Still missing: ' + missing.map(k=>RULE_SLOTS[k].label).join(', ') + '.';
+  }
+  document.getElementById('ruleDl').addEventListener('click', ()=>{
+    const fb = document.getElementById('ruleFb');
+    const missing = ruleMissing();
+    if (missing.length) { ruleWarn(missing); return; }
+    const blob = new Blob(['PYP Exhibition Rule\n\n' + ruleText() + '\n'], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'PYP-Exhibition-Rule.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+    fb.className = 'fb good'; fb.innerHTML = 'Downloaded! Open the file and post it to Toddle.';
+  });
+  document.getElementById('ruleCp').addEventListener('click', ()=>{
+    const fb = document.getElementById('ruleFb');
+    const missing = ruleMissing();
+    if (missing.length) { ruleWarn(missing); return; }
+    try {
+      navigator.clipboard.writeText('PYP Exhibition Rule\n\n' + ruleText());
+      fb.className = 'fb good'; fb.innerHTML = 'Copied! Paste it into Toddle.';
+    } catch(e) {
+      fb.className = 'fb bad'; fb.innerHTML = 'Copy did not work here. Try the download instead.';
+    }
+  });
+  document.getElementById('ruleClr').addEventListener('click', ()=>{
+    Object.keys(ruleFilled).forEach(k=>delete ruleFilled[k]);
+    document.getElementById('ruleFb').className = 'fb';
+    document.getElementById('ruleFb').innerHTML = '';
+    renderAll();
+  });
+  renderAll();
   // Why adults worry: class sort
   const whyCards = [
     {t:'I might stop thinking for myself and just copy AI answers', b:'learner'},
