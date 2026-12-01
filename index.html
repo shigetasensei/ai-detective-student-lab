@@ -328,7 +328,7 @@
 <!-- START -->
 <section id="s0" class="show">
   <h2>Welcome, Detectives</h2>
-  <div class="box"><b>⭐ Goal:</b> If you collect 50 stars, you are invited to the Makerspace!</div>
+  <div class="box"><b>⭐ Goal:</b> If you collect 25 stars, you are invited to the Makerspace!</div>
   <div class="box"><b>Big idea:</b> AI can make text, pictures and voices that look and sound real. <b>Our concern:</b> a fake picture or quote can spread among classmates before anyone checks it, sharing personal information with AI tools or websites can put us at risk, and we can trust AI answers that are wrong. These are the same worries adults have about students using AI.</div>
   <p><b>Collect stars</b> by visiting each tab and getting answers right. <span id="starLine"></span></p>
   <p>Work through the tabs in order. Each one takes about 5–10 minutes. Your teacher will tell you when to switch tabs.</p>
@@ -1087,7 +1087,7 @@
   const visited = new Set(['s0']);
   let starCount = 0;
   navBtns.forEach(b=>{ const e = tabEmoji[b.dataset.t]; if (e) b.textContent = e + ' ' + b.textContent.trim(); });
-  function addStar(n){ const before = starCount; starCount += n; drawStars(); if (before < 50 && starCount >= 50) cheer('🎉 50 stars! You are invited to the Makerspace!'); }
+  function addStar(n){ const before = starCount; starCount += n; drawStars(); if (before < 25 && starCount >= 25) cheer('🎉 25 stars! You are invited to the Makerspace!'); }
   function drawStars(){
     const s = '⭐ Stars: ' + starCount + '  ·  Tabs visited: ' + visited.size + ' of ' + navBtns.length;
     document.getElementById('stars').textContent = s;
