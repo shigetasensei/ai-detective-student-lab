@@ -1157,6 +1157,11 @@
   if (flipBtn) flipBtn.addEventListener('click', ()=>{
     const out = document.getElementById('flipOut');
     out.style.display = 'block';
+    const colors = [['#ffe4e1','#c4161c'],['#e0f2ff','#1e90ff'],['#e8ffe8','#2e8b57'],['#fff4cc','#f5b700'],['#f0e6ff','#7c5cff'],['#ffe0f0','#ff7ac6']];
+    const pick = colors[Math.floor(Math.random()*colors.length)];
+    out.style.background = pick[0];
+    out.style.borderLeftColor = pick[1];
+    out.style.borderLeftWidth = '8px';
     out.innerHTML = '<b>🃏 Your flip card:</b> "' + flips[Math.floor(Math.random()*flips.length)] + '"';
     addStar(1);
     cheer('🎲 Flip card spun!');
