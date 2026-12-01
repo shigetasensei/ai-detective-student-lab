@@ -545,15 +545,10 @@
   <p><b>Step 3.</b> Download your rule and post it to Toddle. If the download does not work, use Copy rule and paste it into Toddle.</p>
   <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button><button class='act' id='rulePrint'>🖨️ Print rule + badge</button></div>
   <div class='fb' id='ruleFb'></div>
-  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your finished rule is printed on your badge. Draw a cute picture in the box, then colour your trophy and add stickers. Write your name on the trophy plinth, then tap Print as PDF. In the print window, choose Save as PDF.</div>
+  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your finished rule is printed on your badge. Colour your trophy and add stickers, then write your name on the plinth and tap Print as PDF. In the print window, choose Save as PDF.</div>
   <div id='badgeArea'>
     <div id='badgeTitle'>⭐ Be Internet/AI Smart ⭐</div>
     <div id='badgeValue'></div>
-    <canvas id='badgeCanvas' width='600' height='420'></canvas>
-    <div class='btns noprint' id='badgeTools' style='justify-content:center;flex-wrap:wrap;'><button class='act on' data-tool='pen'>✏️ Pen</button><button class='act' data-tool='line'>📏 Line</button><button class='act' data-tool='rect'>⬜ Box</button><button class='act' data-tool='circle'>⭕ Circle</button><button class='act' data-tool='stamp'>⭐ Stamp</button><button class='act' data-tool='text'>🔤 Text</button><button class='act' data-tool='eraser'>🧽 Eraser</button><button class='act' id='badgeUndo'>↩️ Undo</button></div>
-    <div class='btns noprint' id='badgeStyle' style='justify-content:center;flex-wrap:wrap;'><button class='act' data-col='#7c5cff'>🟣</button><button class='act' data-col='#ff6f61'>🔴</button><button class='act' data-col='#2e8b57'>🟢</button><button class='act' data-col='#1e90ff'>🔵</button><button class='act' data-col='#222222'>⚫</button><button class='act' data-col='#ffb020'>🟠</button><button class='act' data-col='#ff7ac6'>🩷</button><button class='act' data-size='4'>S</button><button class='act on' data-size='7'>M</button><button class='act' data-size='16'>L</button></div>
-    <div class='btns noprint' id='badgeStamps' style='justify-content:center;flex-wrap:wrap;'><button class='act' data-stamp='⭐'>⭐</button><button class='act' data-stamp='🌈'>🌈</button><button class='act' data-stamp='🐱'>🐱</button><button class='act' data-stamp='🐶'>🐶</button><button class='act' data-stamp='🦋'>🦋</button><button class='act' data-stamp='🌸'>🌸</button><button class='act' data-stamp='🚀'>🚀</button><button class='act' data-stamp='❤️'>❤️</button><button class='act' data-stamp='🤖'>🤖</button><button class='act' data-stamp='📚'>📚</button><button class='act' data-stamp='🔒'>🔒</button></div>
-    <input type='text' class='noprint' id='badgeText' placeholder='Type words, then tap the canvas (Text tool)' style='max-width:460px;'>
     <div id='badgeRule'></div>
     <div id='trophyBox'>
       <div class='btns noprint' id='trophyModes' style='justify-content:center;flex-wrap:wrap;'><button class='act on' data-tmode='fill'>🪣 Colour</button><button class='act' data-tmode='sticker'>⭐ Stickers</button><button class='act' id='trophyUndo'>↩️ Undo</button><button class='act' id='trophyReset'>🔄 Start again</button></div>
@@ -574,7 +569,7 @@
     </div>
     <input type='text' id='badgeName' placeholder='My name'>
   </div>
-  <div class='btns noprint'><button class='act' id='badgeClear'>🗑️ Clear drawing</button><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
+  <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
 </section>
 
 <!-- FAMILIES AND TEACHERS -->
@@ -974,91 +969,6 @@
     renderAll();
   });
   renderAll();
-  // Be Internet/AI Smart badge: drawing tools, rule on the badge, print as PDF
-  const badgeCv = document.getElementById('badgeCanvas');
-  const badgeCx = badgeCv.getContext('2d');
-  let badgeTool = 'pen', badgeColor = '#7c5cff', badgeSize = 7, badgeStamp = '⭐';
-  let badgeDown = false, badgeStart = null, badgeSnap = null;
-  const badgeHistory = [];
-  function badgeSave(){
-    badgeHistory.push(badgeCx.getImageData(0, 0, badgeCv.width, badgeCv.height));
-    if (badgeHistory.length > 30) badgeHistory.shift();
-  }
-  function badgeFill(){ badgeCx.fillStyle = '#fff'; badgeCx.fillRect(0, 0, badgeCv.width, badgeCv.height); }
-  function badgeClear(){ badgeSave(); badgeFill(); }
-  function badgeUndo(){ const img = badgeHistory.pop(); if (img) badgeCx.putImageData(img, 0, 0); }
-  badgeFill();
-  badgeCx.lineCap = 'round'; badgeCx.lineJoin = 'round';
-  function badgePos(e){
-    const r = badgeCv.getBoundingClientRect();
-    return {x:(e.clientX - r.left) * badgeCv.width / r.width, y:(e.clientY - r.top) * badgeCv.height / r.height};
-  }
-  function badgeShape(tool, a, b){
-    badgeCx.beginPath();
-    badgeCx.strokeStyle = badgeColor; badgeCx.lineWidth = badgeSize;
-    if (tool === 'line'){ badgeCx.moveTo(a.x, a.y); badgeCx.lineTo(b.x, b.y); }
-    else if (tool === 'rect'){ badgeCx.rect(a.x, a.y, b.x - a.x, b.y - a.y); }
-    else if (tool === 'circle'){ badgeCx.arc(a.x, a.y, Math.hypot(b.x - a.x, b.y - a.y), 0, Math.PI * 2); }
-    badgeCx.stroke();
-  }
-  badgeCv.style.touchAction = 'none';
-  badgeCv.addEventListener('pointerdown', e=>{
-    const p = badgePos(e);
-    if (badgeTool === 'text'){
-      const t = document.getElementById('badgeText').value.trim();
-      if (!t) { document.getElementById('badgeText').focus(); return; }
-      badgeSave();
-      badgeCx.font = (badgeSize * 4 + 14) + 'px sans-serif';
-      badgeCx.fillStyle = badgeColor;
-      badgeCx.fillText(t, p.x, p.y);
-      return;
-    }
-    if (badgeTool === 'stamp'){
-      badgeSave();
-      badgeCx.font = '72px sans-serif'; badgeCx.textAlign = 'center'; badgeCx.textBaseline = 'middle';
-      badgeCx.fillText(badgeStamp, p.x, p.y);
-      badgeCx.textAlign = 'start'; badgeCx.textBaseline = 'alphabetic';
-      return;
-    }
-    badgeSave();
-    badgeSnap = badgeHistory[badgeHistory.length - 1];
-    badgeDown = true; badgeStart = p;
-    if (badgeTool === 'pen' || badgeTool === 'eraser'){
-      badgeCx.beginPath(); badgeCx.moveTo(p.x, p.y);
-    }
-  });
-  badgeCv.addEventListener('pointermove', e=>{
-    if (!badgeDown) return;
-    const p = badgePos(e);
-    if (badgeTool === 'pen' || badgeTool === 'eraser'){
-      badgeCx.strokeStyle = badgeTool === 'eraser' ? '#fff' : badgeColor;
-      badgeCx.lineWidth = badgeTool === 'eraser' ? badgeSize * 3 : badgeSize;
-      badgeCx.lineTo(p.x, p.y); badgeCx.stroke();
-    } else {
-      badgeCx.putImageData(badgeSnap, 0, 0);
-      badgeShape(badgeTool, badgeStart, p);
-    }
-  });
-  ['pointerup','pointerleave','pointercancel'].forEach(t=>badgeCv.addEventListener(t, ()=>{ badgeDown = false; }));
-  document.querySelectorAll('#badgeTools button[data-tool]').forEach(b=>b.addEventListener('click', ()=>{
-    badgeTool = b.dataset.tool;
-    document.querySelectorAll('#badgeTools button[data-tool]').forEach(x=>x.classList.toggle('on', x===b));
-    if (badgeTool === 'text') document.getElementById('badgeText').focus();
-  }));
-  document.querySelectorAll('#badgeStamps button').forEach(b=>b.addEventListener('click', ()=>{
-    badgeStamp = b.dataset.stamp; badgeTool = 'stamp';
-    document.querySelectorAll('#badgeTools button[data-tool]').forEach(x=>x.classList.toggle('on', x.dataset.tool==='stamp'));
-  }));
-  document.querySelectorAll('#badgeStyle button[data-col]').forEach(b=>b.addEventListener('click', ()=>{
-    badgeColor = b.dataset.col;
-    document.querySelectorAll('#badgeStyle button[data-col]').forEach(x=>x.classList.toggle('on', x===b));
-  }));
-  document.querySelectorAll('#badgeStyle button[data-size]').forEach(b=>b.addEventListener('click', ()=>{
-    badgeSize = Number(b.dataset.size);
-    document.querySelectorAll('#badgeStyle button[data-size]').forEach(x=>x.classList.toggle('on', x===b));
-  }));
-  document.getElementById('badgeUndo').addEventListener('click', badgeUndo);
-  document.getElementById('badgeClear').addEventListener('click', badgeClear);
   document.getElementById('badgePrint').addEventListener('click', ()=>{ window.print(); });
   document.getElementById('rulePrint').addEventListener('click', ()=>{ window.print(); });
   // Trophy: students colour the parts of the trophy and add stickers
