@@ -144,6 +144,7 @@
   <h1>🔎 AI Detectives: Student Lab</h1>
   <p>Grade 5 · Think, check and choose before you trust</p>
   <div id="stars"></div>
+  <button id="resetStars" style="margin-top:8px;font-size:.9rem;padding:4px 12px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;">↺ Reset stars</button>
 </header>
 <div id="toast"></div>
 <div class="a11y" role="toolbar" aria-label="Accessibility">
@@ -763,6 +764,14 @@
     const on = aJp.getAttribute('aria-pressed') !== 'true';
     aJp.setAttribute('aria-pressed', on);
     document.getElementById('jpPanel').style.display = on ? 'block' : 'none';
+  });
+  // Reset stars and tab count
+  document.getElementById('resetStars').addEventListener('click', ()=>{
+    if (!confirm('Reset all stars to zero?')) return;
+    starCount = 0;
+    visited.clear(); visited.add('s0');
+    drawStars();
+    cheer('↺ Stars reset');
   });
   drawStars();
 </script>
