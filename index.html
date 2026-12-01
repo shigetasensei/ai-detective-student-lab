@@ -1290,7 +1290,9 @@
     return clone.innerText.replace(/\s+/g, ' ').trim();
   }
   function raChunks(text){
-    const parts = text.split(/(?<=[.!?])\s+/);
+    const raw = text.split(/([.!?])\s+/);
+    const parts = [];
+    for (let i = 0; i < raw.length; i += 2) parts.push((raw[i] + (raw[i+1] || '')).trim());
     const out = []; let cur = '';
     parts.forEach(p => { if ((cur + ' ' + p).length > 220) { if (cur) out.push(cur.trim()); cur = p; } else { cur = cur ? cur + ' ' + p : p; } });
     if (cur.trim()) out.push(cur.trim());
