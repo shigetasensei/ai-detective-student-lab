@@ -169,6 +169,19 @@
   main b, #jpPanel b { cursor:pointer; border-radius:6px; padding:0 3px; transition:background .2s, color .2s; }
   main b:hover, main b.hl, #jpPanel b:hover, #jpPanel b.hl { background:#fff176; color:#222; }
   body.present main b:hover, body.present main b.hl { background:#ffd500; color:#000; box-shadow:0 0 0 3px #ffd500; }
+  /* Be Internet/AI Smart badge */
+  #badgeArea { background:#fff; border:6px solid #ffd23f; border-radius:24px; padding:20px; text-align:center; max-width:640px; margin:12px auto; }
+  #badgeTitle { font-size:2rem; font-weight:800; color:#6a4bd6; }
+  #badgeValue { font-size:1.3rem; color:#2e7d4f; margin:4px 0 10px; }
+  #badgeCanvas { width:100%; max-width:600px; border:3px dashed #7fd1ff; border-radius:16px; background:#fff; display:block; margin:0 auto; }
+  #badgeName { width:100%; max-width:360px; margin-top:10px; font-size:1.2rem; text-align:center; }
+  @media print {
+    body * { visibility:hidden; }
+    #badgeArea, #badgeArea * { visibility:visible; }
+    #badgeArea { position:absolute; left:0; top:0; width:100%; max-width:none; border-color:#ffd23f; }
+    #badgeArea .noprint { display:none !important; }
+    .noprint { display:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -446,6 +459,15 @@
   <p><b>Step 3.</b> Download your rule and post it to Toddle. If the download does not work, use Copy rule and paste it into Toddle.</p>
   <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button></div>
   <div class='fb' id='ruleFb'></div>
+  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Pick your CA Way value above, draw a cute picture in the box, write your name, then tap Print as PDF. In the print window, choose Save as PDF.</div>
+  <div id='badgeArea'>
+    <div id='badgeTitle'>⭐ Be Internet/AI Smart ⭐</div>
+    <div id='badgeValue'></div>
+    <canvas id='badgeCanvas' width='600' height='420'></canvas>
+    <div class='btns noprint' id='badgeColors' style='justify-content:center;'><button class='act' data-col='#7c5cff'>🟣</button><button class='act' data-col='#ff6f61'>🔴</button><button class='act' data-col='#2e8b57'>🟢</button><button class='act' data-col='#1e90ff'>🔵</button><button class='act' data-col='#222222'>⚫</button></div>
+    <input type='text' id='badgeName' placeholder='My name'>
+  </div>
+  <div class='btns noprint'><button class='act' id='badgeClear'>🧽 Clear drawing</button><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
 </section>
 
 <!-- FAMILIES AND TEACHERS -->
@@ -787,7 +809,7 @@
       wrap.appendChild(g);
     });
   }
-  function renderAll(){ renderRule(); renderBank(); }
+  function renderAll(){ renderRule(); renderBank(); updateBadge(); }
   function ruleMissing(){ return Object.keys(RULE_SLOTS).filter(k=>!ruleFilled[k]); }
   function ruleWarn(missing){
     const fb = document.getElementById('ruleFb');
@@ -824,6 +846,41 @@
     renderAll();
   });
   renderAll();
+  // Be Internet/AI Smart badge: draw, name and print as PDF
+  const badgeCv = document.getElementById('badgeCanvas');
+  const badgeCx = badgeCv.getContext('2d');
+  let badgeDrawing = false, badgeColor = '#7c5cff';
+  function badgeClear(){ badgeCx.fillStyle = '#fff'; badgeCx.fillRect(0, 0, badgeCv.width, badgeCv.height); }
+  badgeClear();
+  badgeCx.lineWidth = 7; badgeCx.lineCap = 'round'; badgeCx.lineJoin = 'round';
+  function badgePos(e){
+    const r = badgeCv.getBoundingClientRect();
+    return {x:(e.clientX - r.left) * badgeCv.width / r.width, y:(e.clientY - r.top) * badgeCv.height / r.height};
+  }
+  badgeCv.style.touchAction = 'none';
+  badgeCv.addEventListener('pointerdown', e=>{
+    badgeDrawing = true;
+    const p = badgePos(e);
+    badgeCx.beginPath(); badgeCx.moveTo(p.x, p.y);
+    badgeCx.strokeStyle = badgeColor;
+  });
+  badgeCv.addEventListener('pointermove', e=>{
+    if (!badgeDrawing) return;
+    const p = badgePos(e);
+    badgeCx.lineTo(p.x, p.y); badgeCx.stroke();
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>badgeCv.addEventListener(t, ()=>{ badgeDrawing = false; }));
+  document.querySelectorAll('#badgeColors button').forEach(b=>b.addEventListener('click', ()=>{
+    badgeColor = b.dataset.col;
+    document.querySelectorAll('#badgeColors button').forEach(x=>x.classList.toggle('on', x===b));
+  }));
+  document.getElementById('badgeClear').addEventListener('click', badgeClear);
+  document.getElementById('badgePrint').addEventListener('click', ()=>{ window.print(); });
+  function updateBadge(){
+    const el = document.getElementById('badgeValue');
+    if (el) el.textContent = ruleFilled.value ? 'The CA Way: ' + ruleFilled.value : '(Choose your CA Way value in the rule above)';
+  }
+  updateBadge();
   // Why adults worry: class sort
   const whyCards = [
     {t:'I might stop thinking for myself and just copy AI answers', b:'learner'},
