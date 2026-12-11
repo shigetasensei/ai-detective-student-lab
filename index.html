@@ -318,6 +318,7 @@
 <nav>
   <button class="active" data-t="s0">Start</button>
   <button data-t="s7">Why do adults worry?</button>
+  <button data-t="s9">What do kids worry?</button>
   <button data-t="s1">Lesson 1 · Real or AI?</button>
   <button data-t="s2">Lesson 1 · Sort it</button>
   <button data-t="s8">Google AI Mode: check it</button>
@@ -356,6 +357,29 @@
   <textarea id="w4" placeholder="Adults might be wrong to worry because... / AI could help me learn by..."></textarea>
   <div class="box"><b>Think about it:</b> Adults worry because they care about you. Which of these worries do you think is most important?</div>
   <div class="box" style="background:#e8f4fd;border-left-color:#1565c0;"><b>Make a better choice?</b> Most AI chatbots and AI tools are made for people aged 13 or older, and some require people under 18 to have a parent's permission. Some are only for adults.<ul><li><b>ChatGPT:</b> 13 or older. Users under 18 need a parent's or guardian's permission.</li><li><b>Claude:</b> 18 or older.</li><li><b>Character.AI:</b> 13 or older to sign up, but users under 18 cannot have open-ended chats with AI characters.</li><li><b>Gemini (personal or school account):</b> 13, or the country's age if it is higher.</li></ul><b>Why do you think companies set these ages?</b> Think about privacy (what happens to what you type), safety (chats that can feel like a real friend), and content (what is suitable for your age). Discuss: what would you need to know before you used an AI tool built for adults?</div>
+</section>
+
+<!-- WHAT KIDS WORRY -->
+<section id="s9">
+  <h2>What do kids worry?</h2>
+  <div class="box"><b>Big question:</b> Adults worry about kids using AI. Kids also have worries about AI. What worries you most?</div>
+  <p><b>Step 1. Read the worries below.</b> Which ones have you thought about?</p>
+
+  <div class="q"><b>1. Thinking for myself</b><br>Will I stop learning if AI gives me the answer every time?<br><i>Check:</i> Name one task you should try on your own first.</div>
+  <div class="q"><b>2. Privacy and safety</b><br>Could AI tools keep my personal information, or could someone hack my account?<br><i>Check:</i> Name three things you should never type into an AI tool.</div>
+  <div class="q"><b>3. Wrong answers</b><br>AI can sound sure when it is wrong, or it can make up an answer.<br><i>Check:</i> How would you find out if an answer is true? (Hint: WHO, WHEN, WHERE, WHY.)</div>
+  <div class="q"><b>4. Fake voices and pictures</b><br>Could AI copy someone's face or voice, and make them say or do something they never did?<br><i>Check:</i> What is one sign that a picture might be AI-made?</div>
+  <div class="q"><b>5. Using it too much</b><br>Could I get used to AI so much that I cannot do things without it?<br><i>Check:</i> What is one time of day when you will not use AI?</div>
+  <div class="q"><b>6. Not a real person</b><br>AI can sound friendly, but it does not have feelings the way a person does.<br><i>Check:</i> Why is it important to remember this when you chat with AI?</div>
+  <div class="q"><b>7. AI taking over the world</b><br>Will AI take control of people one day?<br><i>What we know:</i> Today's AI tools do not control the world. Some experts study long-term risks, and people still discuss them. Ask an adult what they think.</div>
+
+  <p><b>Step 2. Choose one worry (2 min).</b> Which worry is most important to you? Why?</p>
+  <textarea id="kw1" placeholder="The worry I think is most important is... because..."></textarea>
+  <p><b>Step 3. Think about a solution (2 min).</b> What is one thing you could do to feel safer, or to use AI in a better way?</p>
+  <textarea id="kw2" placeholder="One thing I can do is..."></textarea>
+
+  <div class="box"><b>Remember:</b> Do not write your name, address, photo or other personal information on this page. Share ideas, not personal details.</div>
+  <div class="box"><b>Detective rule:</b> A worry is a question to check, not a fact until you check it.</div>
 </section>
 
 <!-- AI MODE -->
@@ -1114,7 +1138,7 @@
   }
   renderWhy();
   // Friendly extras: emoji tabs, star collection, cheers
-  const tabEmoji = {s0:'🏠', s7:'🤔', s8:'🔍', s1:'🖼️', s2:'🗂️', s3:'🕵️', s4:'✅', s5:'🛡️', s6:'🏆'};
+  const tabEmoji = {s0:'🏠', s7:'🤔', s9:'💭', s8:'🔍', s1:'🖼️', s2:'🗂️', s3:'🕵️', s4:'✅', s5:'🛡️', s6:'🏆'};
   const visited = new Set(['s0']);
   let starCount = 0;
   // Keep stars and visited tabs on this device, until the student presses Reset stars
