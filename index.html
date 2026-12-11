@@ -709,6 +709,8 @@
       <p class='noprint' style='font-size:.95rem;margin:6px 0 0;'>Tap a part of the trophy to color it. Tap 🪣 Color first, then pick a color. Tap ⭐ Stickers to add stickers.</p>
       <input type='text' class='noprint' id='trophyName' placeholder='Type your name for the plinth (not saved)' style='max-width:360px;margin-top:6px;'>
     </div>
+    <textarea class='noprint' id='badgeMsgInput' placeholder='Type a message to yourself (not saved)' style='width:100%;max-width:560px;min-height:70px;margin-top:10px;'></textarea>
+    <div id='badgeMsg' style='font-size:1.1rem;margin-top:10px;white-space:pre-wrap;'></div>
   </div>
   <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
   <p><b>Step 1.</b> Tick the box to agree, then download or copy your rule and post it to Toddle.</p>
@@ -1097,6 +1099,7 @@
     fb.innerHTML = 'Tick the box to agree first.';
   }
   renderAll();
+  document.getElementById('badgeMsgInput').addEventListener('input', e=>{ document.getElementById('badgeMsg').textContent = e.target.value; });
   document.getElementById('badgePrint').addEventListener('click', ()=>{ window.print(); });
   // Trophy: students color the parts of the trophy and add stickers
   const trophySvg = document.getElementById('trophySvg');
