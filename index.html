@@ -713,7 +713,6 @@
   <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
   <p><b>Step 1.</b> Tick the box to agree, then download or copy your rule and post it to Toddle.</p>
   <label class='box noprint' style='display:block;'><input type='checkbox' id='ruleAgree' style='transform:scale(1.5);margin-right:10px;'> I agree to follow this rule.</label>
-  <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button><button class='act' id='rulePrint'>🖨️ Print rule + badge</button></div>
   <div class='fb' id='ruleFb'></div>
 </section>
 
@@ -1097,38 +1096,8 @@
     fb.className = 'fb bad';
     fb.innerHTML = 'Tick the box to agree first.';
   }
-  document.getElementById('ruleDl').addEventListener('click', ()=>{
-    const fb = document.getElementById('ruleFb');
-    const missing = ruleMissing();
-    if (missing.length) { ruleWarn(missing); return; }
-    const blob = new Blob(['PYP Exhibition Online/AI Rule\n\n' + ruleText() + '\n'], {type:'text/plain'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'PYP-Exhibition-Online-AI-Rule.txt';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 1000);
-    fb.className = 'fb good'; fb.innerHTML = 'Downloaded! Open the file and post it to Toddle.';
-  });
-  document.getElementById('ruleCp').addEventListener('click', ()=>{
-    const fb = document.getElementById('ruleFb');
-    const missing = ruleMissing();
-    if (missing.length) { ruleWarn(missing); return; }
-    try {
-      navigator.clipboard.writeText('PYP Exhibition Online/AI Rule\n\n' + ruleText());
-      fb.className = 'fb good'; fb.innerHTML = 'Copied! Paste it into Toddle.';
-    } catch(e) {
-      fb.className = 'fb bad'; fb.innerHTML = 'Copy did not work here. Try the download instead.';
-    }
-  });
-  document.getElementById('ruleClr').addEventListener('click', ()=>{
-    Object.keys(ruleFilled).forEach(k=>delete ruleFilled[k]);
-    document.getElementById('ruleFb').className = 'fb';
-    document.getElementById('ruleFb').innerHTML = '';
-    renderAll();
-  });
   renderAll();
   document.getElementById('badgePrint').addEventListener('click', ()=>{ window.print(); });
-  document.getElementById('rulePrint').addEventListener('click', ()=>{ window.print(); });
   // Trophy: students color the parts of the trophy and add stickers
   const trophySvg = document.getElementById('trophySvg');
   const trophyOriginal = trophySvg.innerHTML;
