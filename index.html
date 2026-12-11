@@ -704,7 +704,7 @@
         <rect class='tp' id='tBase' x='100' y='254' width='100' height='22' rx='6'/>
         <rect class='tp' id='tPlinth' x='78' y='276' width='144' height='44' rx='6'/>
         <text id='trophyCA' x='150' y='186' text-anchor='middle' font-size='34' font-weight='800' font-family='sans-serif' fill='#1a1a1a' style='pointer-events:none;'>CA</text>
-        <text id='trophyLabel' x='150' y='304' text-anchor='middle' font-size='15'>CA Way Digital</text>
+        <text id='trophyLabel' x='150' y='304' text-anchor='middle' font-size='15'>The CA Way Digital</text>
       </svg>
       <p class='noprint' style='font-size:.95rem;margin:6px 0 0;'>Tap a part of the trophy to color it. Tap 🪣 Color first, then pick a color. Tap ⭐ Stickers to add stickers.</p>
     </div>
@@ -1181,7 +1181,7 @@
   document.getElementById('trophyReset').addEventListener('click', ()=>{
     trophySave();
     trophySvg.innerHTML = trophyOriginal;
-    document.getElementById('trophyLabel').textContent = 'CA Way Digital';
+    document.getElementById('trophyLabel').textContent = 'The CA Way Digital';
   });
   function updateBadge(){
     const el = document.getElementById('badgeValue');
