@@ -927,7 +927,7 @@
     if(right) gs++;
     $('score').textContent=gs;
     $('gFb').className='fb '+(right?'good':'bad');
-    $('gFb').innerHTML=(right?'<b>Correct detective work!</b> ':'<b>Not quite.</b> The answer is <b>'+(c.key==='check'?'Check the source first':'Trust it')+'</b>. ')+c.why+'<br><b>On paper:</b> write which clue (WHO, WHEN or WHERE) helped you decide.';
+    $('gFb').innerHTML=(right?'<b>Correct detective work!</b> ':'<b>Not quite.</b> The answer is <b>'+(c.key==='check'?'Check the source first':'Trust it')+'</b>. ')+c.why;
     $('bCheck').disabled=true; $('bTrust').disabled=true; $('gNext').disabled=false;
   }
   $('bCheck').onclick=()=>gAnswer('check');
