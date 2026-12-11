@@ -397,7 +397,7 @@
     <div class="bin" data-bin="D"><b>D · Still debated</b></div>
     <div class="bin" data-bin="M"><b>M · Movie idea</b></div>
   </div>
-  <div class="btns"><button class="act" onclick="checkSort()">Check my sorting</button><button class="act" onclick="resetSort()">Start again</button></div>
+  <div class="btns"><button class="act" onclick="checkSort()">Check my sorting</button><button class="act" onclick="showSortAnswers()">Show answers</button><button class="act" onclick="resetSort()">Start again</button></div>
   <div class="fb" id="sortFb"></div>
   <script>
   (function(){
@@ -447,6 +447,13 @@
       else { fb.className = 'fb bad'; fb.textContent = ok + ' of 6 correct. Tap a statement inside a box to move it, then check again.'; }
     };
     window.resetSort = function(){ Object.keys(placed).forEach(k=>delete placed[k]); sel = null; render(); };
+    window.showSortAnswers = function(){
+      Object.keys(placed).forEach(k=>delete placed[k]);
+      items.forEach((it,i)=>{ placed[i] = it.a; });
+      sel = null; render();
+      fb.className = 'fb good';
+      fb.textContent = 'Answers: R = Real today, D = Still debated, M = Movie idea. Talk about why each one fits.';
+    };
     render();
   })();
   </script>
