@@ -687,7 +687,7 @@
   </figure>
   <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your rule is printed on your badge. Color your trophy and add stickers, then tap Print as PDF. In the print window, choose Save as PDF.</div>
   <div id='badgeArea'>
-    <div id='badgeTitle'>⭐ Be Internet/AI Smart ⭐</div>
+    <div id='badgeTitle'>⭐ PYP Exhibition AI &amp; Online Pledge ⭐</div>
     <div id='badgeValue'></div>
     <div id='badgeRule'></div>
     <div id='badgeLink' style='font-size:1rem;margin-top:8px;'>Visit: https://ai-detective-student-lab.vercel.app/</div>
@@ -1042,15 +1042,15 @@
     digital: {label:'Online', chips:['protect my personal information and not share it','tell an adult if I see something inappropriate','use kind, caring and positive words','stay on the websites my teacher gives me']}
   };
   const RULE_LINES = [
-    ['I will be Safe, Responsible and Respectful.'],
-    ['I only use facts from sources I have checked.'],
-    ['I check AI answers using WHO, WHEN and WHERE.'],
+    ['I will be Safe, Responsible, and Respectful.'],
+    ['I check my sources before I use facts.'],
+    ['I check AI answers using WHO, WHEN, and WHERE.'],
     ['If I am not sure, I ask a trusted adult before I share.'],
     ['Online, I protect my personal information and use kind words.']
   ];
   const ruleFilled = {};
   function ruleText(){
-    return RULE_LINES.map(line=>line.map(p=>typeof p === 'string' ? p : (ruleFilled[p.s] || '___')).join('')).join('\n');
+    return RULE_LINES.map(line=>'• ' + line.map(p=>typeof p === 'string' ? p : (ruleFilled[p.s] || '___')).join('')).join('\n');
   }
   function renderRule(){
     const box = document.getElementById('ruleSentence');
@@ -1165,7 +1165,7 @@
     const el = document.getElementById('badgeValue');
     if (el) el.textContent = '';
     const rr = document.getElementById('badgeRule');
-    if (rr) rr.textContent = 'PYP Exhibition Online/AI Rule\n' + ruleText();
+    if (rr) rr.textContent = ruleText();
   }
   updateBadge();
   // Why adults worry: class sort
