@@ -284,7 +284,7 @@
     <li>Detective game：AIはまちがえることがある。信じる前に確かめよう。</li>
     <li>Check it live：2つの情報源で、同じことが書いてあるか確かめよう。</li>
     <li>Good choices：名前や住所などの個人情報は入力しない。困ったら大人に相談。</li>
-    <li>PYP Exhibition Online Rule：発表する事実には、だれ・いつ・どこを書こう。</li>
+    <li>PYP Exhibition Online/AI Rule：発表する事実には、だれ・いつ・どこを書こう。</li>
   </ul>
   </div>
   <div id="jpEn" style="display:none;">
@@ -311,7 +311,7 @@
     <li>Detective game: AI can be wrong. Check before you trust.</li>
     <li>Check it live: use two sources to see if they say the same thing.</li>
     <li>Good choices: do not enter personal information. Ask an adult if you are unsure.</li>
-    <li>PYP Exhibition Online Rule: every fact you share needs WHO, WHEN and WHERE.</li>
+    <li>PYP Exhibition Online/AI Rule: every fact you share needs WHO, WHEN and WHERE.</li>
   </ul>
   </div>
 </div>
@@ -325,7 +325,7 @@
   <button data-t="s3">Lesson 2 · Detective game</button>
   <button data-t="s4">Lesson 2 · Check it live</button>
   <button data-t="s5">Good choices online</button>
-  <button data-t="s6">PYP Exhibition Online Rule</button>
+  <button data-t="s6">PYP Exhibition Online/AI Rule</button>
 </nav>
 
 <main>
@@ -677,7 +677,7 @@
 
 <!-- EXHIBITION RULE -->
 <section id='s6'>
-  <h2>PYP Exhibition Online Rule</h2>
+  <h2>PYP Exhibition Online/AI Rule</h2>
   <div class='box'><b>Big idea:</b> Every fact in my PYP Exhibition needs WHO, WHEN and WHERE. My rule also follows The CA Way: Digital.</div>
   <figure style="margin:14px auto;max-width:660px;text-align:center;">
     <a href='ca-way-poster.webp' target='_blank' rel='noopener' title='Open the poster in a new tab'>
@@ -1041,7 +1041,7 @@
     digital: {label:'Online', chips:['protect my personal information and not share it','tell an adult if I see something inappropriate','use kind, caring and positive words','stay on the websites my teacher gives me']}
   };
   const RULE_LINES = [
-    ['My PYP Exhibition rule (The CA Way: Digital). I will be Respectful.'],
+    ['My PYP Exhibition rule (The CA Way: Digital). I will be Safe, Responsible and Respectful.'],
     ['I use only facts that have a source I have checked.'],
     ['I check AI answers with WHO, WHEN and WHERE.'],
     ['If I am not sure, I ask a trusted adult before I share.'],
@@ -1101,10 +1101,10 @@
     const fb = document.getElementById('ruleFb');
     const missing = ruleMissing();
     if (missing.length) { ruleWarn(missing); return; }
-    const blob = new Blob(['PYP Exhibition Online Rule\n\n' + ruleText() + '\n'], {type:'text/plain'});
+    const blob = new Blob(['PYP Exhibition Online/AI Rule\n\n' + ruleText() + '\n'], {type:'text/plain'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'PYP-Exhibition-Online-Rule.txt';
+    a.href = url; a.download = 'PYP-Exhibition-Online-AI-Rule.txt';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(url), 1000);
     fb.className = 'fb good'; fb.innerHTML = 'Downloaded! Open the file and post it to Toddle.';
@@ -1114,7 +1114,7 @@
     const missing = ruleMissing();
     if (missing.length) { ruleWarn(missing); return; }
     try {
-      navigator.clipboard.writeText('PYP Exhibition Online Rule\n\n' + ruleText());
+      navigator.clipboard.writeText('PYP Exhibition Online/AI Rule\n\n' + ruleText());
       fb.className = 'fb good'; fb.innerHTML = 'Copied! Paste it into Toddle.';
     } catch(e) {
       fb.className = 'fb bad'; fb.innerHTML = 'Copy did not work here. Try the download instead.';
@@ -1193,7 +1193,7 @@
     const el = document.getElementById('badgeValue');
     if (el) el.textContent = 'The CA Way: Digital';
     const rr = document.getElementById('badgeRule');
-    if (rr) rr.textContent = 'PYP Exhibition Online Rule\n' + ruleText();
+    if (rr) rr.textContent = 'PYP Exhibition Online/AI Rule\n' + ruleText();
   }
   updateBadge();
   // Why adults worry: class sort
