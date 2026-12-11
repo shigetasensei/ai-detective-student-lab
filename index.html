@@ -1247,18 +1247,31 @@
   let starCount = 0;
   // Keep stars and visited tabs on this device, until the student presses Reset stars
   const PROGRESS_KEY = 'aiDetectivesProgress';
+  const typedAwarded = new Set();
   function loadProgress(){
     try {
       const d = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
-      if (d) { starCount = Number(d.stars) || 0; (d.visited || []).forEach(x => visited.add(x)); }
+      if (d) { starCount = Number(d.stars) || 0; (d.visited || []).forEach(x => visited.add(x)); (d.typed || []).forEach(x => typedAwarded.add(x)); }
     } catch (e) {}
   }
   function saveProgress(){
-    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({stars: starCount, visited: [...visited]})); } catch (e) {}
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({stars: starCount, visited: [...visited], typed: [...typedAwarded]})); } catch (e) {}
   }
   loadProgress();
   navBtns.forEach(b=>{ const e = tabEmoji[b.dataset.t]; if (e) b.textContent = e + ' ' + b.textContent.trim(); });
   function addStar(n){ const before = starCount; starCount += n; saveProgress(); drawStars(); if (before < 50 && starCount >= 50) cheer('🎉 50 stars! You are invited to the Makerspace!'); }
+  // Writing in a box earns 5 stars, once per box
+  ['w1','aim1','reflect1','reflect9'].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', ()=>{
+      if (typedAwarded.has(id) || el.value.trim().length < 3) return;
+      typedAwarded.add(id);
+      addStar(5);
+      saveProgress();
+      cheer('⭐⭐⭐⭐⭐ +5 stars for writing!');
+    });
+  });
   function drawStars(){
     const s = '⭐ Stars: ' + starCount + '  ·  Tabs visited: ' + visited.size + ' of ' + navBtns.length;
     document.getElementById('stars').textContent = s;
@@ -1409,7 +1422,7 @@
   document.getElementById('resetStars').addEventListener('click', ()=>{
     if (!confirm('Reset all stars to zero?')) return;
     starCount = 0;
-    visited.clear(); visited.add('s0');
+    visited.clear(); visited.add('s0'); typedAwarded.clear();
     try { localStorage.removeItem(PROGRESS_KEY); } catch (e) {}
     drawStars();
     cheer('↺ Stars reset');
