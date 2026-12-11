@@ -457,7 +457,27 @@
     render();
   })();
   </script>
-  <p><b>Step 3. Solutions together (class, 5 min).</b> No typing this time. Talk with a partner, then share one idea out loud: What is one thing you could do to feel safer, or to use AI in a better way? Your teacher will collect the ideas on the board.</p>
+  <p><b>Step 3. Flip a solution card (class, 5 min).</b> Spin the card, read the prompt out loud, and talk with a partner. Then write your answer on paper, not on the screen.</p>
+  <div class="btns" style="justify-content:center;"><button class="act" id="sFlipBtn">🎲 Spin a solution card</button></div>
+  <div class="box" id="sFlipOut" style="display:none;"></div>
+  <script>
+  (function(){
+    const prompts = [
+      'One thing I can do to feel safer online is...',
+      'One way I can use AI to learn, not to skip thinking, is...',
+      'Before I believe an AI answer, I will check...',
+      'If an AI tool asks for my name, photo or password, I will...',
+      'If I see a fake picture or voice, I can...',
+      'One way to use AI that my family would be happy with is...'
+    ];
+    const btn = document.getElementById('sFlipBtn');
+    const out = document.getElementById('sFlipOut');
+    btn.addEventListener('click', ()=>{
+      out.style.display = 'block';
+      out.innerHTML = '<b>🃏 Your solution card:</b> "' + prompts[Math.floor(Math.random()*prompts.length)] + '"';
+    });
+  })();
+  </script>
 
   <div class="box"><b>Remember:</b> Do not write your name, address, photo or other personal information on this page. Share ideas, not personal details.</div>
   <div class="box"><b>Detective rule:</b> A worry is a question to check, not a fact until you check it.</div>
