@@ -284,7 +284,7 @@
     <li>Detective game：AIはまちがえることがある。信じる前に確かめよう。</li>
     <li>Check it live：2つの情報源で、同じことが書いてあるか確かめよう。</li>
     <li>Good choices：名前や住所などの個人情報は入力しない。困ったら大人に相談。</li>
-    <li>PYP Exhibition Online/AI Rule：発表する事実には、だれ・いつ・どこを書こう。</li>
+    <li>PYP Exhibition AI &amp; Online Pledge：発表する事実には、だれ・いつ・どこを書こう。</li>
   </ul>
   </div>
   <div id="jpEn" style="display:none;">
@@ -311,7 +311,7 @@
     <li>Detective game: AI can be wrong. Check before you trust.</li>
     <li>Check it live: use two sources to see if they say the same thing.</li>
     <li>Good choices: do not enter personal information. Ask an adult if you are unsure.</li>
-    <li>PYP Exhibition Online/AI Rule: every fact you share needs WHO, WHEN and WHERE.</li>
+    <li>PYP Exhibition AI &amp; Online Pledge: every fact you share needs WHO, WHEN and WHERE.</li>
   </ul>
   </div>
 </div>
@@ -325,7 +325,7 @@
   <button data-t="s3">Lesson 2 · Detective game</button>
   <button data-t="s4">Lesson 2 · Check it live</button>
   <button data-t="s5">Good choices online</button>
-  <button data-t="s6">PYP Exhibition Online/AI Rule</button>
+  <button data-t="s6">PYP Exhibition AI &amp; Online Pledge</button>
 </nav>
 
 <main>
@@ -677,7 +677,7 @@
 
 <!-- EXHIBITION RULE -->
 <section id='s6'>
-  <h2>PYP Exhibition Online/AI Rule</h2>
+  <h2>PYP Exhibition AI &amp; Online Pledge</h2>
   <div class='box'><b>Big idea:</b> Every fact in my PYP Exhibition needs WHO, WHEN and WHERE. My rule also follows The CA Way: Digital.</div>
   <figure style="margin:14px auto;max-width:660px;text-align:center;">
     <a href='ca-way-poster.webp' target='_blank' rel='noopener' title='Open the poster in a new tab'>
@@ -713,7 +713,7 @@
     <div id='badgeMsg' style='font-size:1.1rem;margin-top:10px;white-space:pre-wrap;'></div>
   </div>
   <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
-  <p><b>Step 1.</b> Tick the box to agree, then download or copy your rule and post it to Toddle.</p>
+  <p><b>Step 1.</b> Design your trophy above. Then tick the box to agree.</p>
   <label class='box noprint' style='display:block;'><input type='checkbox' id='ruleAgree' style='transform:scale(1.5);margin-right:10px;'> I agree to follow this rule.</label>
   <div class='fb' id='ruleFb'></div>
 </section>
@@ -1165,9 +1165,10 @@
     const el = document.getElementById('badgeValue');
     if (el) el.textContent = '';
     const rr = document.getElementById('badgeRule');
-    if (rr) rr.textContent = ruleText();
+    if (rr) rr.textContent = ruleText() + (document.getElementById('ruleAgree').checked ? '\n\n✔ I agree to follow this rule.' : '');
   }
   updateBadge();
+  document.getElementById('ruleAgree').addEventListener('change', updateBadge);
   // Why adults worry: class sort
   const whyCards = [
     {t:'I might stop thinking for myself and just copy AI answers', b:'learner'},
