@@ -390,17 +390,66 @@
   <details class="q"><summary><b>7. AI taking over the world</b> (tap to open)</summary>
     <p>Will AI take control of people one day?</p><p><i>What we know:</i> Today's AI tools do not control the world. Some experts study long-term risks, and people still discuss them. Ask an adult what they think.</p></details>
 
-  <p><b>Step 2. Sort it (3 min).</b> Put each statement in a box: <b>R</b> = Real today, <b>D</b> = Still debated, <b>M</b> = Movie idea. Write the letter after each statement.</p>
-  <div class="box">
-    <ol>
-      <li>AI can write stories, pictures and voices. ____</li>
-      <li>AI tools need people to connect them and use them. ____</li>
-      <li>AI can copy someone's voice or face to make a fake video. ____</li>
-      <li>Will AI make better decisions than people in the future? ____</li>
-      <li>Can people keep control of very powerful AI? ____</li>
-      <li>AI suddenly becomes a robot and takes over the world on its own. ____</li>
-    </ol>
+  <p><b>Step 2. Sort it (3 min).</b> Tap a statement, then tap the box it belongs to: <b>R</b> = Real today, <b>D</b> = Still debated, <b>M</b> = Movie idea. Tap a statement inside a box to move it back.</p>
+  <div id="sortCards"></div>
+  <div class="bins" id="sortBins">
+    <div class="bin" data-bin="R"><b>R · Real today</b></div>
+    <div class="bin" data-bin="D"><b>D · Still debated</b></div>
+    <div class="bin" data-bin="M"><b>M · Movie idea</b></div>
   </div>
+  <div class="btns"><button class="act" onclick="checkSort()">Check my sorting</button><button class="act" onclick="resetSort()">Start again</button></div>
+  <div class="fb" id="sortFb"></div>
+  <script>
+  (function(){
+    const items = [
+      {t:'AI can write stories, pictures and voices.', a:'R'},
+      {t:'AI tools need people to connect them and use them.', a:'R'},
+      {t:"AI can copy someone's voice or face to make a fake video.", a:'R'},
+      {t:'Will AI make better decisions than people in the future?', a:'D'},
+      {t:'Can people keep control of very powerful AI?', a:'D'},
+      {t:'AI suddenly becomes a robot and takes over the world on its own.', a:'M'}
+    ];
+    const placed = {};
+    let sel = null;
+    const cardsEl = document.getElementById('sortCards');
+    const fb = document.getElementById('sortFb');
+    function render(){
+      cardsEl.innerHTML = '';
+      items.forEach((it,i)=>{
+        if (placed[i] !== undefined) return;
+        const b = document.createElement('button');
+        b.className = 'chip' + (sel === i ? ' sel' : '');
+        b.textContent = it.t;
+        b.onclick = () => { sel = (sel === i ? null : i); render(); };
+        cardsEl.appendChild(b);
+      });
+      document.querySelectorAll('#sortBins .bin').forEach(bin=>{
+        const k = bin.dataset.bin;
+        bin.querySelectorAll('.item').forEach(x=>x.remove());
+        bin.onclick = () => { if (sel === null) return; placed[sel] = k; sel = null; render(); };
+        items.forEach((it,i)=>{
+          if (placed[i] !== k) return;
+          const d = document.createElement('div');
+          d.className = 'item';
+          d.textContent = it.t;
+          d.onclick = (e) => { e.stopPropagation(); delete placed[i]; render(); };
+          bin.appendChild(d);
+        });
+      });
+      fb.className = 'fb';
+      fb.textContent = '';
+    }
+    window.checkSort = function(){
+      const left = items.length - Object.keys(placed).length;
+      if (left > 0) { fb.className = 'fb bad'; fb.textContent = 'Place all 6 statements first. ' + left + ' left.'; return; }
+      const ok = items.filter((it,i)=>placed[i] === it.a).length;
+      if (ok === items.length) { fb.className = 'fb good'; fb.textContent = 'All 6 correct! Great detective work.'; }
+      else { fb.className = 'fb bad'; fb.textContent = ok + ' of 6 correct. Tap a statement inside a box to move it, then check again.'; }
+    };
+    window.resetSort = function(){ Object.keys(placed).forEach(k=>delete placed[k]); sel = null; render(); };
+    render();
+  })();
+  </script>
   <p><b>Then (2 min):</b> Which statement surprised you most, and why?</p>
   <textarea id="kw1" placeholder="The statement that surprised me most is... because..."></textarea>
   <p><b>Step 3. Think about a solution (2 min).</b> What is one thing you could do to feel safer, or to use AI in a better way?</p>
