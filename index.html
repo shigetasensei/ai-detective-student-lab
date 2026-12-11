@@ -685,14 +685,10 @@
     </a>
     <figcaption style="margin-top:6px;font-size:.95rem;color:#1a1a1a;">The CA Way poster. Tap the picture to see it larger.</figcaption>
   </figure>
-  <p><b>Step 1.</b> Tap a word or phrase in the word bank to fill each blank in your rule. Tap a filled blank to clear it.</p>
+  <p><b>Step 1.</b> Read this good example rule. It shows what a finished rule looks like.</p>
   <div class='q' id='ruleSentence'></div>
-  <p><b>Step 2.</b> Word bank</p>
-  <div id='bankWrap'></div>
-  <p><b>Step 3.</b> Download your rule and post it to Toddle. If the download does not work, use Copy rule and paste it into Toddle.</p>
-  <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button><button class='act' id='rulePrint'>🖨️ Print rule + badge</button></div>
-  <div class='fb' id='ruleFb'></div>
-  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your finished rule is printed on your badge. Colour your trophy and add stickers, then write your name on the plinth and tap Print as PDF. In the print window, choose Save as PDF.</div>
+  <p><b>Step 2.</b> Design your trophy below. Colour it and add stickers.</p>
+  <div class='box noprint'><b>🏅 My Be Internet/AI Smart badge:</b> Your rule is printed on your badge. Colour your trophy and add stickers, then tap Print as PDF. In the print window, choose Save as PDF.</div>
   <div id='badgeArea'>
     <div id='badgeTitle'>⭐ Be Internet/AI Smart ⭐</div>
     <div id='badgeValue'></div>
@@ -718,6 +714,10 @@
     <input type='text' id='badgeName' placeholder='My name'>
   </div>
   <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
+  <p><b>Step 3.</b> Tick the box to agree, then download or copy your rule and post it to Toddle.</p>
+  <label class='box noprint' style='display:block;'><input type='checkbox' id='ruleAgree' style='transform:scale(1.5);margin-right:10px;'> I agree to follow this rule.</label>
+  <div class='btns'><button class='act' id='ruleDl'>⬇️ Download my rule</button><button class='act' id='ruleCp'>📋 Copy rule</button><button class='act' id='ruleClr'>↺ Start again</button><button class='act' id='rulePrint'>🖨️ Print rule + badge</button></div>
+  <div class='fb' id='ruleFb'></div>
 </section>
 
 <!-- FAMILIES AND TEACHERS -->
@@ -1044,11 +1044,11 @@
     digital: {label:'Online', chips:['protect my personal information and not share it','tell an adult if I see something inappropriate','use kind, caring and positive words','stay on the websites my teacher gives me']}
   };
   const RULE_LINES = [
-    ['My PYP Exhibition rule (The CA Way: Digital). I will be ', {s:'value'}, '.'],
-    ['Every fact I use will have ', {s:'source'}, '.'],
-    ['I will check it using ', {s:'check'}, ' before I trust an AI answer.'],
-    ['If I am not sure, I will ask ', {s:'adult'}, ' before I share.'],
-    ['Online, I will ', {s:'digital'}, '.']
+    ['My PYP Exhibition rule (The CA Way: Digital). I will be Respectful.'],
+    ['Every fact I use will have a source I have checked.'],
+    ['I will check it using WHO, WHEN and WHERE before I trust an AI answer.'],
+    ['If I am not sure, I will ask a trusted adult before I share.'],
+    ['Online, I will protect my personal information and not share it, and I will use kind, caring and positive words.']
   ];
   const ruleFilled = {};
   function ruleText(){
@@ -1074,6 +1074,7 @@
   }
   function renderBank(){
     const wrap = document.getElementById('bankWrap');
+    if (!wrap) return;
     wrap.innerHTML = '';
     Object.keys(RULE_SLOTS).forEach(key=>{
       const g = document.createElement('div');
@@ -1092,11 +1093,11 @@
     });
   }
   function renderAll(){ renderRule(); renderBank(); updateBadge(); }
-  function ruleMissing(){ return Object.keys(RULE_SLOTS).filter(k=>!ruleFilled[k]); }
+  function ruleMissing(){ return document.getElementById('ruleAgree').checked ? [] : ['agree']; }
   function ruleWarn(missing){
     const fb = document.getElementById('ruleFb');
     fb.className = 'fb bad';
-    fb.innerHTML = 'Fill every blank first. Still missing: ' + missing.map(k=>RULE_SLOTS[k].label).join(', ') + '.';
+    fb.innerHTML = 'Tick the box to agree first.';
   }
   document.getElementById('ruleDl').addEventListener('click', ()=>{
     const fb = document.getElementById('ruleFb');
@@ -1192,7 +1193,7 @@
   });
   function updateBadge(){
     const el = document.getElementById('badgeValue');
-    if (el) el.textContent = ruleFilled.value ? 'The CA Way: Digital, ' + ruleFilled.value : '(Choose your CA Way value in the rule above)';
+    if (el) el.textContent = 'The CA Way: Digital, Respectful';
     const rr = document.getElementById('badgeRule');
     if (rr) rr.textContent = 'PYP Exhibition Online Rule\n' + ruleText();
   }
