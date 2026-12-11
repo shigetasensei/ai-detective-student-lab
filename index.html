@@ -904,9 +904,9 @@
   // Lesson 2: game
   const cases = [
     {ai:'The Great Wall of China can be seen from the Moon with the naked eye.', who:'An AI chatbot.', when:'No date.', where:'No source.', key:'check', why:'A popular claim, but it is a myth. Even a common idea needs its source checked.'},
-    {ai:'Our city will have free self-driving buses everywhere by next spring.', who:'An AI chatbot.', when:'A future plan, but no date for when it was written.', where:'No source.', key:'check', why:'A future plan needs a named, recent source from the city or the bus company.'},
+    {ai:'Our school Open House is on Thursday, 12 March, according to the school calendar.', who:'The school office (official calendar).', when:'Updated this month, with a date.', where:'Official school calendar page you can open yourself.', key:'trust', why:'A named official source, recently updated, that you can open. Still confirm if you are not sure.'},
     {ai:'The newest AI image tool is the best in the world, according to this article.', who:'A named reporter on a news site.', when:'Several years old.', where:'Linked news article.', key:'check', why:'The article is real but old. "Newest" and "best" change quickly. Check the date.'},
-    {ai:'Our Grade 5 class won the national robot contest in 2025, according to records.', who:'An AI chatbot.', when:'2025.', where:'No link or record.', key:'check', why:'A specific win with no record is a warning sign. It could be invented.'},
+    {ai:'The Makerspace has 12 laptops and 4 robot kits, according to the Makerspace inventory list.', who:'The Makerspace teacher (official list).', when:'Updated this term.', where:'Inventory list you can check in the room.', key:'trust', why:'A named source that you can check in person. Trust it, but still look when you can.'},
     {ai:'The school\'s Makerspace opens at 8:00 on weekdays, according to the official school website.', who:'The school (official website).', when:'Updated this year, with a date.', where:'Official page you can open yourself.', key:'trust', why:'A named official source with a recent date. Good detectives still open the page to confirm.'},
     {ai:'Viral photo: a famous singer was seen at a hospital. Share before it is deleted!', who:'Anonymous account.', when:'No date.', where:'No original source.', key:'check', why:'No author, no date and a rush to share. Urgency is a signal to check first.'}
   ];
@@ -927,7 +927,7 @@
     if(right) gs++;
     $('score').textContent=gs;
     $('gFb').className='fb '+(right?'good':'bad');
-    $('gFb').innerHTML=(right?'<b>Correct detective work!</b> ':'<b>Not quite.</b> The answer is <b>'+(c.key==='check'?'Check the source first':'Trust it')+'</b>. ')+c.why;
+    $('gFb').innerHTML=(right?'<b>Correct detective work!</b> ':'<b>Not quite.</b> The answer is <b>'+(c.key==='check'?'Check the source first':'Trust it')+'</b>. ')+c.why+'<br><b>On paper:</b> write which clue (WHO, WHEN or WHERE) helped you decide.';
     $('bCheck').disabled=true; $('bTrust').disabled=true; $('gNext').disabled=false;
   }
   $('bCheck').onclick=()=>gAnswer('check');
