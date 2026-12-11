@@ -707,6 +707,7 @@
         <text id='trophyLabel' x='150' y='304' text-anchor='middle' font-size='15'>The CA Way Digital</text>
       </svg>
       <p class='noprint' style='font-size:.95rem;margin:6px 0 0;'>Tap a part of the trophy to color it. Tap 🪣 Color first, then pick a color. Tap ⭐ Stickers to add stickers.</p>
+      <input type='text' class='noprint' id='trophyName' placeholder='Type your name for the plinth (not saved)' style='max-width:360px;margin-top:6px;'>
     </div>
   </div>
   <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
@@ -1182,6 +1183,11 @@
     trophySave();
     trophySvg.innerHTML = trophyOriginal;
     document.getElementById('trophyLabel').textContent = 'The CA Way Digital';
+    document.getElementById('trophyName').value = '';
+  });
+  document.getElementById('trophyName').addEventListener('input', e=>{
+    const v = e.target.value.trim();
+    document.getElementById('trophyLabel').textContent = v || 'The CA Way Digital';
   });
   function updateBadge(){
     const el = document.getElementById('badgeValue');
