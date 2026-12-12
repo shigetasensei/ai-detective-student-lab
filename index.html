@@ -709,6 +709,7 @@
   </div>
   <p>Design your trophy above. Then tick the box to agree.</p>
   <label class='box noprint' style='display:block;'><input type='checkbox' id='ruleAgree' style='transform:scale(1.5);margin-right:10px;'> I agree to follow this rule.</label>
+  <div class='btns noprint'><button class='act' id='ruleReset'>↺ Uncheck (reset)</button></div>
   <div class='btns noprint'><button class='act' id='badgePrint'>🖨️ Print as PDF</button></div>
   <div class='fb' id='ruleFb'></div>
 </section>
@@ -1164,6 +1165,7 @@
   }
   updateBadge();
   document.getElementById('ruleAgree').addEventListener('change', updateBadge);
+  document.getElementById('ruleReset').addEventListener('click', ()=>{ document.getElementById('ruleAgree').checked = false; updateBadge(); });
   // Why adults worry: class sort
   const whyCards = [
     {t:'I might stop thinking for myself and just copy AI answers', b:'learner'},
